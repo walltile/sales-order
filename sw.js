@@ -1,7 +1,7 @@
 /* 销售开单 - Service Worker
    策略：安装时缓存全部资源，运行时缓存优先，保证离线可用。
    修改 index.html 后请把 VERSION 递增，用户联网打开一次即可更新。 */
-const VERSION = 'v2.2.3';
+const VERSION = 'v2.2.4';
 const CACHE = 'sales-order-' + VERSION;
 const ASSETS = [
   './',
