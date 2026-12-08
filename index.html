@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html data-page-node-id="nPEJHb4YbeqXdBLHxoustx" lang="zh-CN">
+<head data-page-node-id="R86ZvqvlEES1FN4KSPfkxY">
+<script data-page-node-id="OltfeNmnsvjPU9030ta3se" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="QgpH3X60HQzExwylZEemhz" charset="UTF-8">
+<script>document.documentElement.classList.add('locked');</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta data-page-node-id="giR5r2m7DvqltGd1z0XuUt" content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="cyaR4ST5tuipkmZLDDmd5H" content="yes" name="apple-mobile-web-app-capable">
+<meta data-page-node-id="dRhO6wZaE04YNgLOgaK46M" content="default" name="apple-mobile-web-app-status-bar-style">
+<meta data-page-node-id="8PnxblcofL6vahZAGnnQqE" content="#f2f2f4" name="theme-color">
+<title data-page-node-id="6cvC5254zkA1J4hIBezgel" data-pnid-children="WWHifMkuYFLVscwmkPuRQh">销售开单</title>
+<link data-page-node-id="kTxP05WwLKqRD1z3yVdKfb" href="manifest.json" rel="manifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="开单">
+<meta name="application-name" content="开单">
+<style data-page-node-id="bx46XvEDKMBVKlZnLEEkkS" data-pnid-children="z1Jshnn4013yrk1re2mgzK">
+:root{
+  --bg:#f2f2f4; --card:#fff; --line:#e4e4e9; --text:#1c1c1e; --sub:#7d7d85;
+  --primary:#37373d; --primary-d:#26262b; --danger:#e5484d; --ok:#5f5f68;
+  --radius:14px; --shadow:0 2px 10px rgba(20,20,24,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+.app{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 2px) 12px calc(90px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px;margin:12px 0;border:1px solid var(--line)}
+.card h2{font-size:14px;margin:0 0 12px;color:var(--primary);font-weight:600;
+  display:flex;align-items:center;gap:6px}
+.card h2::before{content:"";width:4px;height:15px;background:var(--primary);border-radius:2px}
+.row{display:flex;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:10px;flex:1;min-width:0}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:12px;color:var(--sub);margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;
+  padding:10px 11px;font-size:15px;background:#fafbfc;color:var(--text);outline:none;
+  font-family:inherit;transition:border .15s,background .15s}
+/* 统一单行输入框高度（含 iOS 原生日期控件的差异化渲染），日期值靠左与其他输入一致 */
+input{-webkit-appearance:none;appearance:none;height:41px}
+input[type=date]{text-align:left}
+input:focus,textarea:focus{border-color:var(--primary);background:#fff}
+textarea{resize:vertical;min-height:64px}
+.btn{border:none;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:opacity .15s,transform .05s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:#444d55;color:#fff}
+.btn-primary:hover{background:#383f46}
+.btn-ghost{background:#ececf0;color:var(--primary)}
+.btn-line{background:#fff;border:1px solid var(--line);color:var(--text)}
+.btn-danger{background:#fdecec;color:var(--danger)}
+.btn-block{width:100%}
+.btn-sm{padding:7px 10px;font-size:13px;border-radius:8px}
+
+/* 产品明细 */
+.items{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafbfc;position:relative}
+.item .item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.item .item-head b{font-size:12px;color:var(--sub)}
+.del{color:var(--danger);font-size:12px;background:none;border:none;cursor:pointer}
+.item .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.item .four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.item .amt{text-align:right;font-size:12px;color:var(--primary);font-weight:600;margin-top:8px}
+.fees{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pack-line{font-size:11px;color:#5f5f68;margin-top:6px;min-height:14px}
+/* 规格快捷按钮：未选中为浅灰（同未填写输入框的占位文字色），选中后高亮 */
+.spec-btn,.name-btn{color:var(--sub);background:#fff;border:1px solid var(--line);font-weight:400}
+.spec-btn.active,.name-btn.active{background:#fff;color:var(--text);border-color:#c9c9d1;font-weight:600}
+/* 每行产品的计价方式下拉（产品行头部） */
+.item .item-head{gap:8px}
+.item .mode-wrap{margin-left:auto;display:flex;align-items:center;gap:4px}
+.item .mode-lbl{font-size:11px;color:var(--sub)}
+.item .mode-sel{width:auto;max-width:150px;padding:5px 6px;font-size:12px;border-radius:8px}
+
+.total-bar{display:flex;justify-content:space-between;align-items:center;
+  background:#fafbfc;border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;margin-top:12px}
+.total-bar .lbl{font-size:13px;color:var(--sub)}
+.total-bar .num{font-size:20px;color:var(--primary);font-weight:700}
+.total-bar .cn{font-size:11px;color:var(--sub);margin-top:2px}
+
+/* 底部操作栏 */
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;
+  border-top:1px solid var(--line);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 10px rgba(20,30,60,.05)}
+.tabbar .tab{flex:1;text-align:center;color:var(--sub);font-size:11px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0}
+.tabbar .tab.active{color:var(--primary)}
+.tabbar .tab .ic{font-size:20px;line-height:1}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.actions .btn{padding:13px}
+
+.page{display:none}
+.page.show{display:block}
+
+/* 历史 */
+.hist{display:flex;justify-content:space-between;align-items:center;padding:12px;
+  border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fafbfc}
+.hist .info{flex:1;min-width:0}
+.hist .info .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .info .m{font-size:12px;color:var(--sub);margin-top:3px}
+.hist .ops{display:flex;gap:6px;margin-left:8px}
+
+.empty{text-align:center;color:var(--sub);padding:40px 0;font-size:13px}
+.empty .big{font-size:38px;opacity:.4;margin-bottom:10px}
+
+/* Logo 预览 */
+.logo-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo-prev{width:64px;height:64px;border:1px dashed var(--line);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fafbfc;font-size:11px;color:var(--sub)}
+.logo-prev img{width:100%;height:100%;object-fit:contain}
+
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;
+  align-items:center;justify-content:center;padding:16px}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden}
+.modal .mh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;
+  justify-content:space-between;align-items:center;font-weight:600}
+.modal .mh .x{font-size:20px;color:var(--sub);background:none;border:none;cursor:pointer}
+.modal .mb{padding:14px 16px;overflow:auto;-webkit-overflow-scrolling:touch}
+.modal .mf{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px}
+.preview-img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.tip{font-size:12px;color:var(--sub);background:#f7f9fc;border-radius:8px;padding:9px 11px;margin-top:10px}
+
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:80;
+  background:rgba(20,24,34,.92);color:#fff;padding:10px 18px;border-radius:22px;font-size:13px;
+  opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast.show{opacity:1}
+.seg{display:flex;background:#ececf0;border-radius:9px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:none;background:none;padding:8px;border-radius:7px;font-size:13px;
+  cursor:pointer;color:var(--sub);font-family:inherit}
+.seg button.on{background:#fff;color:var(--primary);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* 启动密码锁：未解锁前不显示应用内容 */
+html.locked .app, html.locked .tabbar, html.locked .mask, html.locked .toast { display:none !important; }
+.lock-layer{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(18,22,30,.96)}
+.lock-layer.show{display:flex}
+.lock-card{width:100%;max-width:380px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.lock-card h3{margin:0 0 6px;font-size:18px;color:#1c1c1e}
+.lock-card p{margin:0 0 14px;font-size:12px;color:#7d7d85;line-height:1.6}
+.lock-card input{margin-bottom:10px}
+.lock-card .btn{width:100%;margin-top:4px}
+.lock-err{min-height:18px;color:var(--danger);font-size:12px;margin:2px 0 6px}
+</style>
+</head>
+<body data-page-node-id="SVO7SE3nnBg0qlFe6x5wDo">
+<div data-page-node-id="XDnwkYgavYFAw3LUFA6tit" class="app">
+
+  <!--pnid:cS1zfCXfrXAfwk4ybEnFrQ--><!-- 开单页 -->
+  <section data-page-node-id="X3wKILW8b3iLvBR6FQ6ovp" class="page show" id="page-make">
+    <div data-page-node-id="6KX25MqnevkrMjwW95eghy" class="card">
+      <h2 data-page-node-id="Xh50fADr1joQZrSY3uMEzG"><!--pnid:8ufFX0edlL6vyAEIzi0W1i-->公司抬头</h2>
+      <div data-page-node-id="dNmZa1yEDcdfemP0OM1CQI" class="field"><label data-page-node-id="yzkTd1IH0CWyAuyvELPpMc"><!--pnid:vTjPXIJBNVVBrbO02wFa9g-->公司名称</label><input data-page-node-id="Td8n5l5h7qY5tnCYgYhtqd" id="f_company" placeholder="留空使用默认公司名"></div>
+      <div data-page-node-id="7rj0GmxyT5ES8ybSo7i7hE" class="field"><label data-page-node-id="4wzQMZJkGpVX9Wl0gThx42"><!--pnid:PbTNokPJUdlvtvzlftFDio-->单据标题</label><input data-page-node-id="SxGqg1rRXNkjSZr2TIZHZO" id="f_title" placeholder="留空使用默认标题"></div>
+      <div data-page-node-id="QXhccfEMz8Kd6YGSBveuCB" class="grid">
+        <div data-page-node-id="HJGYKprVpY1TXzg0Q7qAAD" class="field"><label data-page-node-id="maRCebvW0kCbq0Jo70f43V"><!--pnid:b2mJuP9PHZXjiB3pCnzACy-->电话</label><input data-page-node-id="nodnudg22vWbO5txkySQz2" id="f_phone" placeholder="留空使用默认电话"></div>
+        <div data-page-node-id="8p3pR0DkdQtr2Oem3njzmW" class="field"><label data-page-node-id="MOcvBCvX8AxWAoU81EvAFB"><!--pnid:3zu7iA3r8ZdSZUEkug2cMe-->地址</label><input data-page-node-id="nshmGhtnUQSgwcdhfdojCc" id="f_addr" placeholder="留空使用默认地址"></div>
+      </div>
+      <div data-page-node-id="DFuYdlGOVXSHSQIHkX4582" class="logo-box" style="margin-top:10px">
+        <div data-page-node-id="20ioApcwUzDnwBn558o4zj" class="logo-prev" id="logoPrevMake"><!--pnid:lvu1c3VxJ0umlWa2KLZ9z9-->未上传</div>
+        <div data-page-node-id="g91IkVPZptU5p5FRSpNKMk" style="flex:1">
+          <input data-page-node-id="PDviO9pR0XjdCbblgYX1mr" accept="image/*" id="logoFileMake" type="file" style="display:none">
+          <button data-page-node-id="QBMpRWk4NP2vSK7BUQO0e3" class="btn btn-line btn-sm" id="btnLogoMake"><!--pnid:TG2SBkw2n2FUkwzdurYmjQ-->上传本单 Logo</button>
+          <button data-page-node-id="cG7WIyQZpjYFAaNoVbRa4v" class="del" id="btnLogoMakeDel"><!--pnid:wWUpKaNtoKW6a6o7omRqkn-->移除</button>
+          <div data-page-node-id="IpHZWfhv1THHWjbGNkagoL" style="font-size:11px; color:var(--sub); margin-top:6px"><!--pnid:6BwdygVZcLVtwAzeXDlTnh-->不传则使用默认 Logo</div>
+        </div>
+      </div>
+      <button data-page-node-id="jMsoaUdVZHCoGihD6byTda" class="btn btn-line btn-sm" id="btnUseDefaultHead" type="button" style="margin-top:10px"><!--pnid:XzVeTsxiGUTPn8qY0Wodx6-->还原成默认抬头</button>
+    </div>
+
+    <div data-page-node-id="mcpM8r1is5EHim2i7f18qy" class="card">
+      <h2 data-page-node-id="mI7lcBMfW6UByujrIWx5sq"><!--pnid:jhQbs0OLxn04ZGOR0WtA3E-->客户信息</h2>
+      <div data-page-node-id="1OIUhhVlVkw9Qe2N4NNtq9" class="grid">
+        <div data-page-node-id="5bIiJCoFj4f0ypEtoVw9rM" class="field"><label data-page-node-id="Rtg9WypPFdsgQkMPiMaeKu"><!--pnid:6LS9qDmZWupKUizZLr9Ytt-->客户名称</label><input data-page-node-id="RcjoHlFdCh09xuKzSSnxb7" id="f_customer" placeholder="客户公司/姓名"></div>
+        <div data-page-node-id="5KHMsyNeFoIVYyVgs6gAdh" class="field"><label data-page-node-id="rA2o9fg72JSreqU4wgDQna"><!--pnid:W1f5QaudXYtUNc6kz7Zson-->联系方式</label><input data-page-node-id="WwLrx8cgf1dMVArVWQNxTH" id="f_contact" placeholder="电话/手机"></div>
+      </div>
+      <div data-page-node-id="D5M8U4N0ZrCNSW3Zwsy4om" class="grid">
+        <div data-page-node-id="H649021jun8Ixs5a7TZpLJ" class="field"><label data-page-node-id="Zplb0oKsXSHTdtS3l5k5KB"><!--pnid:hkARuH5jtoHaDmoBedG7YE-->单号</label><input data-page-node-id="rZVj3apxM1waIAn6ntPh7B" id="f_no" placeholder="留空自动生成"></div>
+        <div data-page-node-id="iTl6orjx74ql5Meo6zRRbQ" class="field"><label data-page-node-id="1YvNLoYVZWZymwqKP6SCyA"><!--pnid:nMY8GWJnHPi5ILHRun7b7k-->日期</label><input data-page-node-id="0TsruNLysZFmoUbmbOB8BH" id="f_date" type="date"></div>
+      </div>
+    </div>
+
+    <div data-page-node-id="ivLu0sppDLGQYbTWKkZE7X" class="card">
+      <h2 data-page-node-id="vM0PwXfNqxrEUVVRYZPH6b"><!--pnid:CbfHN7kdONIu4ATsz36DvA-->产品明细</h2>
+      <div data-page-node-id="mFUInXTBBCDqT4tAzISZjn" class="items" id="items"></div>
+      <div data-page-node-id="78nPYtb9fQfNPHKvddosEW" class="grid" style="margin-top:10px">
+        <button data-page-node-id="owT8xaLJUDntG50tDb0fhu" class="btn btn-line" id="addItem"><!--pnid:uToVa2so89V5wGjTAWohMP-->＋ 添加一行产品</button>
+        <button data-page-node-id="0MjQnPa5mNb27zAJsOysG1" class="btn btn-line" id="addFee"><!--pnid:YeSyGln57NoXuqt6rjveK0-->＋ 添加费用行</button>
+      </div>
+      <div data-page-node-id="MhNAOeVsejB9QmSiteV9aC" class="fees" id="fees"></div>
+      <div data-page-node-id="PhEZCbmLQFDNXlS4jWjnhi" class="total-bar">
+        <div data-page-node-id="asvO3ioBy1HujE4rutfH5C">
+          <div data-page-node-id="DfeFpnIsOCIJ4SdYJ2parx" class="lbl"><!--pnid:LI9iWKJoMYbwJM86L2lJZs-->合计金额</div>
+          <div data-page-node-id="mHtdHTr04Ff6jgJ8ju18z1" class="cn" id="totalCN"><!--pnid:5dUPGu6dNMRiDZ3Y3vMOus-->零元整</div>
+        </div>
+        <div data-page-node-id="Ro35o7lZI817ZnxcndHHEr" class="num" id="totalNum"><!--pnid:p7un29A63Jrx3QvEZQq1WK-->¥0.00</div>
+      </div>
+    </div>
+
+    <div data-page-node-id="bT91NwDIemQJdX9GOgiZ7E" class="card">
+      <h2 data-page-node-id="KET4d5GrZGO0ybmykngiGm"><!--pnid:1KnlKrJ2K9zX2MGaLMORuN-->备注</h2>
+      <textarea data-page-node-id="1NVVbhsQPkwnYs86162Os3" id="f_remark" placeholder="交货方式、付款说明等"></textarea>
+    </div>
+
+    <div data-page-node-id="MXSprKFRNtODV4zTy6MeFd" class="card">
+      <h2 data-page-node-id="HqrzukZgNaZR7xzLWk2jLi"><!--pnid:jbPAQEHCaDPxzdIBpnpcum-->收款与制单</h2>
+      <div data-page-node-id="eRGzojeOGbb74lZBV6ouMZ" class="field"><label data-page-node-id="o2wI4hwENeLrLi74TCqCkq"><!--pnid:oFffF18KVUjgtHXwUODBU8-->制单人</label><input data-page-node-id="9jUYP1lqSJmur8sHnmeWIx" id="f_maker" placeholder="留空使用默认制单人"></div>
+      <div data-page-node-id="c2RTqNzZWzvjGqPlCDwcY2" class="field"><label data-page-node-id="foDq3yncg5h5dpeNghRcF8"><!--pnid:W8UIUanLSa0ZdoiDCovACJ-->户名 / 收款人</label><input data-page-node-id="7iaOt0ouWWqMk0LUQOOuzE" id="f_bankname" placeholder="留空使用默认户名"></div>
+      <div data-page-node-id="gPA7UodpmDcmuOx3hQNlze" class="grid">
+        <div data-page-node-id="fHvH0EiiK6hX5nyzl4rzc5" class="field"><label data-page-node-id="BVaooR5uXPbd3a0Yz7TWzM"><!--pnid:N0CUcz7fjfVHxjsuxXLIHl-->账号</label><input data-page-node-id="ObUjWPzsohJMe5vRAqgEqr" id="f_account" inputmode="text" placeholder="留空使用默认账号"></div>
+        <div data-page-node-id="e8qzjIz4O1wPzqVIFlGWIU" class="field"><label data-page-node-id="BXyq1Rs4Oi7rmWKCRfKtu6"><!--pnid:DFE1rcSjweGinC6meLT3TB-->开户行</label><input data-page-node-id="GvNX7gInhyQZhL1EUsmIbh" id="f_bankBranch" placeholder="留空使用默认开户行"></div>
+      </div>
+      <div data-page-node-id="4ddwvwrLds1ZFIwVsjfJvu" class="logo-box" style="margin-top:10px">
+        <div data-page-node-id="9kCUvqE1U2UTC8sSmgvS4a" class="logo-prev" id="qrPrevMake" style="width:78px; height:78px"><!--pnid:lTlD3gY2oV0704MhrpiQ4o-->未上传</div>
+        <div data-page-node-id="m5RvrDWaEpGL5VxnHdbi9e" style="flex:1">
+          <input data-page-node-id="rueigv2Ds73LgYH5i4JX1V" accept="image/*" id="qrFileMake" type="file" style="display:none">
+          <button data-page-node-id="nUPcNkqLIUYecejvlxQxfU" class="btn btn-line btn-sm" id="btnQrMake"><!--pnid:pz7RV6iXbEQghK4BmYplIJ-->上传本单收款码</button>
+          <button data-page-node-id="53rESjxCRtBto0SD5QzWQy" class="del" id="btnQrMakeDel"><!--pnid:9FEpZg0zxao3ySp1cZ8REN-->移除</button>
+          <div data-page-node-id="VlK3g2JhCGDJYXq7VZW6ol" style="font-size:11px; color:var(--sub); margin-top:6px"><!--pnid:P2HxUQMfbKxwKd2AKtWEtV-->不传则使用默认收款码</div>
+        </div>
+      </div>
+    </div>
+
+    <div data-page-node-id="MbzvBgwpzi0S97BSe1tP8W" class="card">
+      <h2 data-page-node-id="E2qJU3d2jkTjyGl7JRqvXK"><!--pnid:u9YUIm6ozh5H0YPJqjaZJJ-->产品图片（选填）</h2>
+      <div data-page-node-id="FDxHCcypUnw0RObCww1J0E" id="imgList" style="display:flex; flex-wrap:wrap; gap:8px"></div>
+      <input data-page-node-id="s5MBNAHZ09ebjeUeWt3Pqa" accept="image/*" id="imgFiles" multiple type="file" style="display:none">
+      <button data-page-node-id="mDsPDLEVhdZNit74NCLckF" class="btn btn-line btn-block" id="btnAddImgs" style="margin-top:8px"><!--pnid:q0E9YAxl2I0Na8lMiR71xN-->＋ 添加产品图片</button>
+      <div data-page-node-id="ffGAKPd8tyRvc8R8aT1Zy7" style="font-size:11px; color:var(--sub); margin-top:6px"><!--pnid:mbJ26ET1v5SN64YuL0d2ip-->可一次选多张，按顺序横排在单据底部。</div>
+    </div>
+
+    <div data-page-node-id="0l9SQrT9UT9EYhuQfLrSm0" class="actions">
+      <button data-page-node-id="SKMMu1E045AQF6o2kk47Oa" class="btn btn-line" id="btnSave"><!--pnid:xlr4rt7GF3uJ6tW50djxKA-->保存草稿</button>
+      <button data-page-node-id="JKDRLBZ0kLkzRh3YzReeig" class="btn btn-line" id="btnNew"><!--pnid:vUiwN1FgkY5YS7zFemjmPi-->清空新建</button>
+      <button data-page-node-id="NTGwSXhtewRbfiHtPh6bIn" class="btn btn-primary" id="btnImage"><!--pnid:wgd0OP10YuPYdCZ3RZymSF-->生成图片</button>
+      <button data-page-node-id="CztmQMEyeWEV8viDnoGLc4" class="btn btn-primary" id="btnPdf"><!--pnid:Y5ZckBJv8Kno025S0oWma9-->生成 PDF</button>
+    </div>
+  </section>
+
+  <!--pnid:UlZ5qLKssUG2ioTAPErnSH--><!-- 历史页 -->
+  <section data-page-node-id="KRTODFAHByFnjdKGiHXkYu" class="page" id="page-history">
+    <div data-page-node-id="sDdoKOtdWxWCZFASJbBmTs" class="card">
+      <h2 data-page-node-id="EfPAg7K4bAizreccQomhK7"><!--pnid:ydgZ1dJyO3rW8riEfWQ5Zq-->历史单据</h2>
+      <div data-page-node-id="mAiWU81DBZE1WT9DB7wwZx" id="histList"></div>
+    </div>
+    <div data-page-node-id="Gtox4NY6oI5t7IhZy3e6ev" class="card">
+      <h2 data-page-node-id="Xa7O3J0fQrS1FjIDdeg5Vk"><!--pnid:hncZeR6mTEPtVR2ANTgEjU-->数据管理</h2>
+      <div data-page-node-id="J4jYza4MZlaokvdkCRmXI3" class="tip" style="margin:0 0 10px"><!--pnid:znz9XyXU6sskeiJcEL9AM4-->数据只保存在本机浏览器，建议定期备份；清除浏览器数据会丢失记录。</div>
+      <div data-page-node-id="cXhYw9YwJgWzeu2dMpIjxK" class="actions" style="grid-template-columns:1fr 1fr; margin:0">
+        <button data-page-node-id="eSHPNe2r2C2WkaZknfWHma" class="btn btn-line js-export" id="btnExportDataHist"><!--pnid:U6EqeLOZ5kYUAZAT8Wv6CM-->导出备份</button>
+        <button data-page-node-id="2Zv1IGQOzy8qx9LRxzPK9W" class="btn btn-line js-import" id="btnImportDataHist"><!--pnid:6S2J8kesTfmedC66PxIzNE-->导入备份</button>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:xO5wsV3RAkTIxzwNsOeVXH--><!-- 设置页 -->
+  <section data-page-node-id="yCDtI1YctqcWqpZfLYpoLN" class="page" id="page-setting">
+    <div data-page-node-id="QwFlGn477PZxux070hYrHp" class="card">
+      <h2 data-page-node-id="pUEKxqMvXZnY1cfXCCCdPR"><!--pnid:2bo9qyw7msb1UnotSa979F-->公司信息</h2>
+      <div data-page-node-id="heCi25nFIcCj6tyl6ObyM9" class="logo-box">
+        <div data-page-node-id="y8KSGQPZT8XlWeNJQxqny0" class="logo-prev" id="logoPrev"><!--pnid:SbQkwjWfUEuLI8nJG1VE8l-->未上传</div>
+        <div data-page-node-id="B0yQEgEW5PaQTkYhkLyJ42" style="flex:1">
+          <input data-page-node-id="puSiEw2l2yd7WRwQD0UsqW" accept="image/*" id="logoFile" type="file" style="display:none">
+          <button data-page-node-id="BnqeKkA3kknVftI1SVg4FL" class="btn btn-line btn-sm" id="btnLogo"><!--pnid:50aDzuhAOug8DfjweGvayW-->上传 Logo</button>
+          <button data-page-node-id="GsF2czGOqY3pJtmE3PqlPz" class="del" id="btnLogoDel"><!--pnid:A6Ijsrhi2gmZ0zoaB3bUJY-->移除</button>
+          <div data-page-node-id="axvw8LgB8jKHCVK1f9z4Q0" style="font-size:11px; color:var(--sub); margin-top:6px"><!--pnid:pEjT97Oa3WWZHtSCbqnWIF-->建议方形图片，自动压缩存本机</div>
+        </div>
+      </div>
+      <div data-page-node-id="SggAYnIfd3ZH9f2DllQBm7" class="field"><label data-page-node-id="xfTbHW3iz0NB4iH8yUSWdH"><!--pnid:daZsd5uqwR5MQJ9MZcUjYe-->公司名称</label><input data-page-node-id="RhfEBRBLqnHW9IR9P3CjtF" id="s_company" placeholder="如 蓝小砖"></div>
+      <div data-page-node-id="uBExNgbOpSbzLbEwSoUEYZ" class="grid">
+        <div data-page-node-id="5Zu1fXYz2NiBKBsLQYNozm" class="field"><label data-page-node-id="m0OFlucUB2LNyop9dC0AX2"><!--pnid:UorzDb5BqwTMkC3XQ5eF5o-->电话</label><input data-page-node-id="K82V1CZZBhTdaynvc4cZBX" id="s_phone" placeholder="联系电话"></div>
+        <div data-page-node-id="mg05WqZo6a60i6dJ6SVhfY" class="field"><label data-page-node-id="KwKNivkIBVyDg8iepErOE1"><!--pnid:qVRH3ThWvoADSZkmT6NBNs-->地址</label><input data-page-node-id="2Q4XLO8lu4M6Tj5BKMpYfU" id="s_addr" placeholder="公司地址"></div>
+      </div>
+      <div data-page-node-id="1RlKlsToeC6TK6WQslkGkF" class="field"><label data-page-node-id="EV2PtZ2ucWcNkecMPm152t"><!--pnid:8yvSsgICJTsgPL0mmjBSzw-->单据标题</label><input data-page-node-id="kvjpLG5nnfG0kTRtyIhS34" id="s_title" placeholder="如 销售单 / 送货单" value="销售单"></div>
+      <div data-page-node-id="rEU4SyBtzYikhrZ46sGiqK" class="field"><label data-page-node-id="emBjYHA0Vfk29NkJyh2XPV"><!--pnid:bPv0BCutMpg4aYDHMyPHiF-->产品名称预设（开单页快捷按钮，可添加 / 修改 / 删除）</label>
+        <div data-page-node-id="CXMARUZI9H6UOeXYJ8Xn6v" id="namePresetList"></div>
+        <div data-page-node-id="YrrkU4Pu5g7JWrsMu8GvCk" style="display:flex; gap:6px; align-items:center; margin-top:6px">
+          <button data-page-node-id="WZA849yqr2WlhQWjW1dnkk" class="btn btn-line btn-sm" id="btnAddName" type="button"><!--pnid:fbAQpzHijXij2RDA36A6zR-->＋ 添加名称预设</button>
+        </div>
+      </div>
+      <div data-page-node-id="FUCqtSKtU98x5jNnYGzDyt" class="field"><label data-page-node-id="2MedtVmZkOL2XggECwVl4v"><!--pnid:U1AR26WaSIhLfwZjhR3xCG-->默认计价方式（新建单据自动带出）</label><select data-page-node-id="LrMFwQVZJdjIdiBc3JML8A" id="s_priceMode"></select></div>
+      <div data-page-node-id="vWQSt4oVBnp0NVkYg0OiQC" class="field"><label data-page-node-id="yXx6EuDPiSfHVSdZ3UhER2"><!--pnid:PY6J5Pnhan4KfU0SamMlmM-->规格预设（开单页快捷按钮，可添加 / 修改 / 删除）</label>
+        <div data-page-node-id="akMLgIogzJjSIgK4JtY4uN" id="specPresetList"></div>
+        <div data-page-node-id="CXNE7HHO8lHG4thsTgutKR" style="display:flex; gap:6px; align-items:center; margin-top:6px">
+          <button data-page-node-id="vuH5vAU89K3bnT5yAhmGRu" class="btn btn-line btn-sm" id="btnAddSpec" type="button"><!--pnid:b0zyedBzu539PFQuWprVJD-->＋ 添加规格预设</button>
+        </div>
+      </div>
+      <div data-page-node-id="GkemROuxHNXeAbiKedn5yd" class="field"><label data-page-node-id="wYgBOqlwAAzZWVRBbwUnVn"><!--pnid:fCrW0RdWwX3S2DYuaoHhpI-->默认制单人（新建单据自动带出）</label><input data-page-node-id="9kWcXaQtPwVtImWjYWjONc" id="s_maker" placeholder="如 小蓝"></div>
+      <div data-page-node-id="EsKSm3TgwJLRLnbieYBok6" class="field"><label data-page-node-id="NkQoTJQcWUIkYiFfdpBhop"><!--pnid:TJ6gVGteJfsqj9UVWAgq2F-->户名 / 收款人名称（可留空）</label><input data-page-node-id="Rf6GZUCOIoywNGdHKZ3a7g" id="s_bankname" placeholder="人名/公司名"></div>
+      <div data-page-node-id="kxay33wMaIzzV7UFb9mk4j" class="grid">
+        <div data-page-node-id="qZr2LwXh3RA6TYQEbd4864" class="field"><label data-page-node-id="gXd8WXtOmw3Hr4fNFYLvBs"><!--pnid:KzALD8mFbVrJ62dPVI5q1v-->账号（单据左下角，可留空）</label><input data-page-node-id="NQcHJR86a0zD1ZKSoQgA2O" id="s_account" placeholder></div>
+        <div data-page-node-id="F8yLwpqU6yug0gWyqenPTO" class="field"><label data-page-node-id="yjbRkKKrakKiPk8cVm8n70"><!--pnid:bXW6Vds37YtNB64smV9ek0-->开户行（单据左下角，可留空）</label><input data-page-node-id="Vl7uZLM7dLkAb4OHGmfarb" id="s_bankBranch" placeholder></div>
+      </div>
+      <div data-page-node-id="ylAXaK3CojoCA4EPVLoFdd" class="logo-box" style="margin-top:10px">
+        <div data-page-node-id="6tqckILf8DiNKxIfEjeTLb" class="logo-prev" id="qrPrev" style="width:78px; height:78px"><!--pnid:AfkmffPHhtRYdUG2Eu5pUY-->未上传</div>
+        <div data-page-node-id="EFDZmzslOjKFLvVP2Y2Q96" style="flex:1">
+          <input data-page-node-id="GtPVf6jaCJiWi1FMReCRUx" accept="image/*" id="qrFile" type="file" style="display:none">
+          <button data-page-node-id="YEzrJcTgVnhiWJxF8EdigT" class="btn btn-line btn-sm" id="btnQr"><!--pnid:yVyOYmO0z7sQsyYDl4ySK1-->上传收款码</button>
+          <button data-page-node-id="47Je2TkzXiR6Ryuwuxbcfv" class="del" id="btnQrDel"><!--pnid:w2cvypASUdL88uc2qTN4nd-->移除</button>
+          <div data-page-node-id="TU9fLT0Mv7UbXpUOaVr1Qu" style="font-size:11px; color:var(--sub); margin-top:6px"><!--pnid:qFzouswcRP9eFfLXG2GHmY-->单据左下角显示，与银行账号可同时留空</div>
+        </div>
+      </div>
+      <button data-page-node-id="lXArMY1qfgUzn7xagypzTK" class="btn btn-primary btn-block" id="btnSaveSetting" style="margin-top:12px"><!--pnid:mCi2CbQzTO1HajZ20KMxMq-->保存设置</button>
+    </div>
+    <div data-page-node-id="oVEF3Iofw1lifc0vgIpqXK" class="card">
+      <h2 data-page-node-id="2pByjueQNUzbLRwzo0SKMl"><!--pnid:cvb2GYD5bh2GF3zeidlbIS-->数据管理</h2>
+      <div data-page-node-id="UWer7oBqS9pEG2QjOSdpnS" class="tip" style="margin:0 0 10px"><!--pnid:bQnsVQQMteZEwCKJzrOC4R-->数据只保存在本机浏览器，建议定期备份；清除浏览器数据会丢失记录。</div>
+      <div data-page-node-id="THt3O8tQykbiOTJoVEytBh" class="actions" style="grid-template-columns:1fr 1fr; margin:0">
+        <button data-page-node-id="Pr4S4fM8QlXmN6hzirKgyo" class="btn btn-line js-export" id="btnExportData"><!--pnid:6lZeSy1j1YtzyYWxxcYMFl-->导出备份</button>
+        <button data-page-node-id="a6HIL5PrDftprL5Wp85jjD" class="btn btn-line js-import" id="btnImportData"><!--pnid:1eFgQ1xgahmhEJgp4URjEr-->导入备份</button>
+      </div>
+      <input data-page-node-id="kJhA5u3ZxmhxiLt63BpWkx" accept="application/json,.json" id="importFile" type="file" style="display:none">
+    </div>
+  </section>
+</div>
+
+<nav data-page-node-id="zRiyCNwmbKP1K6omhw3rae" class="tabbar">
+  <div data-page-node-id="6XSOPcrNGHWhpkcvDXTvb0" class="tab active" data-page="make"><span data-page-node-id="bsXsVfBPwfr5hdb1MUfBzv" class="ic"><!--pnid:d3K65hcWc1NodFY5cbcWiY-->📝</span><span data-page-node-id="uXnzWppZLmpMUJYkakFAPa"><!--pnid:IoU6R0Hhibh4cbkbCrhfQF-->开单</span></div>
+  <div data-page-node-id="ixxGeAgeBxpiFXLMPNy9eB" class="tab" data-page="history"><span data-page-node-id="zb87FbDm3BBK7IysmKxl6o" class="ic"><!--pnid:hofxyTiiXsbO8pqaMkGIFU-->📋</span><span data-page-node-id="cbwFJsU8gu2L4L7tmoKdlE"><!--pnid:BJ4oHYs5FsoCK4IdX6xif8-->历史</span></div>
+  <div data-page-node-id="7DWkdIj6ecb0iMMt47LhLI" class="tab" data-page="setting"><span data-page-node-id="88c5hnMe0Ibw0sGiFuEXFB" class="ic"><!--pnid:U88dFwBWW8WU1PcX4du5hU-->⚙️</span><span data-page-node-id="H0DPA7x0yjvS7mmLQym9Kc"><!--pnid:vGAiSw1E2xX4H0bCZ08Xbb-->设置</span></div>
+</nav>
+
+<!--pnid:l9ccXL4PWzYpaBnL4hfDeD--><!-- 预览弹层 -->
+<div data-page-node-id="x2aXOVFKFDmdrORVa4EjFH" class="mask" id="previewMask">
+  <div data-page-node-id="dCJiH6VGUzWax0kIQEkaAs" class="modal">
+    <div data-page-node-id="bExigEDIimEpdOoOyZ6BtP" class="mh"><span data-page-node-id="u2iTz5XHnkjXbkpTXWbJvv"><!--pnid:e4eoZBiGciyCzbGjZZ8no9-->单据预览</span><button data-page-node-id="NwhLV9sVLJyyZEThTKrXCj" class="x" data-close="previewMask"><!--pnid:CCyBYoeNtDk18MYmaPB9on-->×</button></div>
+    <div data-page-node-id="BD9Q7SFoWFsiGPjMKBRvEi" class="mb">
+      <img data-page-node-id="l9F0J4zxgNOFVpykWbhyQ3" alt="单据预览" class="preview-img" id="previewImg">
+      <div data-page-node-id="4T4VzjkkMw8jMziSCVcjUV" class="tip"><!--pnid:XVrpGBmdI3zfK5IIrsZNdP-->iPhone：长按图片可保存到相册；也可点下方「分享」存到文件/相册。</div>
+    </div>
+    <div data-page-node-id="WHmKECnWPrHijtkwtthHAk" class="mf">
+      <button data-page-node-id="hZ5CvldXFduhcsf3hvdG3H" class="btn btn-line" data-close="previewMask" style="flex:1"><!--pnid:6HZ5xrBpCkDZGrzAaDZHfH-->关闭</button>
+      <button data-page-node-id="RGYyY2QtPqZDnWArFgIIP5" class="btn btn-line" id="btnShareImage" style="flex:1"><!--pnid:2fuD5qZKHyTlztQcJ5RrxL-->分享图片</button>
+    </div>
+  </div>
+</div>
+
+<div data-page-node-id="xUUqlCiObuNEBMYFhj3MiH" class="toast" id="toast"></div>
+
+<!-- 启动密码锁：首次进入设置密码，之后每次启动验证 -->
+<div class="lock-layer" id="lockLayer">
+  <div class="lock-card">
+    <h3 id="lockTitle">设置启动密码</h3>
+    <p id="lockDesc">首次使用请设置密码。</p>
+    <input id="lockPw1" type="password" placeholder="输入密码（至少 4 位）" autocomplete="new-password">
+    <input id="lockPw2" type="password" placeholder="确认密码" autocomplete="new-password">
+    <div class="lock-err" id="lockErr"></div>
+    <button class="btn btn-primary" id="lockOk" type="button">设置并进入</button>
+  </div>
+</div>
+<script>
+/* 启动密码：哈希存在 localStorage；清除本站浏览器数据后会重新要求设置 */
+(function(){
+  const KEY='so_launch_hash';
+  const layer=document.getElementById('lockLayer');
+  const title=document.getElementById('lockTitle');
+  const desc=document.getElementById('lockDesc');
+  const pw1=document.getElementById('lockPw1');
+  const pw2=document.getElementById('lockPw2');
+  const err=document.getElementById('lockErr');
+  const ok=document.getElementById('lockOk');
+  function getSaved(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+  function setSaved(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+  async function hash(pw){
+    if(window.crypto && crypto.subtle){
+      try{
+        const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
+        return 'sha256:'+Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      }catch(e){}
+    }
+    let h=2166136261>>>0;
+    for(let i=0;i<pw.length;i++){ h^=pw.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+    return 'fnv:'+h.toString(16);
+  }
+  function unlock(){ layer.classList.remove('show'); document.documentElement.classList.remove('locked'); }
+  function show(mode){
+    layer.dataset.mode=mode; err.textContent=''; pw1.value=''; pw2.value='';
+    pw1.autocomplete=mode==='set'?'new-password':'current-password';
+    if(mode==='set'){
+      title.textContent='设置启动密码';
+      desc.textContent='首次使用请设置密码，之后每次打开本应用都需要输入。清除本站浏览器数据（含本地存储）后会再次要求设置。';
+      pw2.style.display=''; ok.textContent='设置并进入';
+    }else{
+      title.textContent='输入启动密码';
+      desc.textContent='请输入之前设置的启动密码。';
+      pw2.style.display='none'; ok.textContent='解锁';
+    }
+    layer.classList.add('show');
+    setTimeout(()=>pw1.focus(),50);
+  }
+  ok.addEventListener('click',async()=>{
+    const p=pw1.value;
+    if(!p){ err.textContent='请输入密码'; pw1.focus(); return; }
+    if(layer.dataset.mode==='set'){
+      if(p.length<4){ err.textContent='密码至少 4 位'; pw1.focus(); return; }
+      if(p!==pw2.value){ err.textContent='两次输入不一致'; pw2.focus(); return; }
+      setSaved(await hash(p)); unlock();
+    }else if(await hash(p)===getSaved()){
+      unlock();
+    }else{
+      err.textContent='密码不正确'; pw1.value=''; pw1.focus();
+    }
+  });
+  [pw1,pw2].forEach(inp=>inp.addEventListener('keydown',e=>{ if(e.key==='Enter') ok.click(); }));
+  show(getSaved()?'unlock':'set');
+})();
+</script>
+
+<script data-page-node-id="MyvgvsHLXZElmm6iwDYyMs" data-pnid-children="5YNKWpKx4sdhru0gBhi0iu">
+/* ================= 工具 ================= */
+const $ = id => document.getElementById(id);
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function money(n){ n=Number(n)||0; return n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+/* 金额转中文大写 */
+function numToCN(n){
+  n=Number(n)||0;
+  if(n===0) return '零元整';
+  const neg=n<0; n=Math.abs(n);
+  const digit='零壹贰叁肆伍陆柒捌玖';
+  const unit=['','拾','佰','仟'];
+  const sec=['','万','亿','兆'];
+  let int=Math.floor(n), dec=Math.round((n-int)*100);
+  let s='';
+  if(int===0){ s='零'; }
+  else{
+    let groups=[];
+    while(int>0){ groups.unshift(int%10000); int=Math.floor(int/10000); }
+    groups.forEach((g,gi)=>{
+      let gs='', zero=false;
+      for(let i=3;i>=0;i--){
+        const d=Math.floor(g/Math.pow(10,i))%10;
+        if(d===0){ if(gs!=='' ) zero=true; }
+        else{ if(zero){ gs+='零'; zero=false; } gs+=digit[d]+unit[i]; }
+      }
+      if(gs!=='') s+=gs+sec[groups.length-1-gi];
+      else if(s!=='' && !s.endsWith('零')) s+='零';
+    });
+    s=s.replace(/零+$/,'');
+    s+='元';
+  }
+  if(dec===0){ s+='整'; }
+  else{
+    const jiao=Math.floor(dec/10), fen=dec%10;
+    if(jiao>0) s+=digit[jiao]+'角';
+    else if(s && !s.endsWith('元') && fen>0) s+='零';
+    if(fen>0) s+=digit[fen]+'分';
+  }
+  return (neg?'负':'')+s;
+}
+
+/* ================= 数据 ================= */
+const PRICE_MODES = {
+  piece: {label:'片',     unit:'片', holder:'如 100',qtyTitle:'总片数', priceTitle:'单价/片'},
+  sqm:   {label:'平方米', unit:'m²', holder:'如 10', qtyTitle:'平方米', priceTitle:'单价/平方米'},
+  box:   {label:'箱',     unit:'箱', holder:'如 5',  qtyTitle:'总箱数', priceTitle:'单价/箱'},
+  meter: {label:'米',     unit:'米', holder:'如 20', qtyTitle:'总米数', priceTitle:'单价/米'},
+  bao:   {label:'包',     unit:'包', holder:'如 3',  qtyTitle:'总包数', priceTitle:'单价/包'},
+  /* 以下仅作旧数据兼容与混用表头兜底，不出现在计价方式下拉中 */
+  qty:   {label:'数量',   unit:'',  holder:'0',     qtyTitle:'数量',   priceTitle:'单价'},
+  set:   {label:'套',     unit:'套', holder:'如 2',  qtyTitle:'总套数', priceTitle:'单价/套'},
+  ton:   {label:'吨',     unit:'吨', holder:'如 1.5', qtyTitle:'总吨数', priceTitle:'单价/吨'}
+};
+// 下拉中可选的计价方式（顺序即显示顺序）
+const SELECTABLE_MODES=['piece','sqm','box','meter','bao'];
+// 常用规格 → 片/箱、每箱㎡ 预设（点规格快捷按钮自动带入，仍可手动改）
+const SPEC_PRESETS = {
+  '600x600mm':{pieceBox:'4', sqm:'1.44'},
+  '800x800mm':{pieceBox:'3', sqm:'1.92'},
+  '600x1200mm':{pieceBox:'2', sqm:'1.44'},
+  '750x1500mm':{pieceBox:'2', sqm:'2.25'},
+  '300x300mm':{pieceBox:'11', sqm:'0.99'},
+  '296x299mm':{pieceBox:'11', sqm:'0.974'}
+};
+/* 规格预设管理：设置页可增删改，存于 company.specs，随备份导出 */
+function specPresets(){ return (company.specs||[]).filter(s=>String(s.spec||'').trim()); }
+// 按规格与片/箱自动算㎡/箱：按规格里的实际单位换算（mm/cm/m），如 600x600mm×4=1.44、20x20cm×10=0.4；四舍五入保留 3 位小数且不补 0
+function calcSqmFromSpec(spec,pb){
+  const n=Number(pb), sz=specSize(spec);
+  if(!sz||!n||n<=0) return null;
+  return String(parseFloat((sz.w*sz.h*n).toFixed(3)));
+}
+// 修正旧版本遗留：曾把 cm/m 规格也按 mm 计算，导致每箱㎡ 偏小，按实际单位一次性校正
+function normalizeSpecPresets(){
+  if(!Array.isArray(company.specs)||company.specsUnitFixed) return;
+  company.specs.forEach(s=>{
+    const m=/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)/.exec(String(s.spec||''));
+    const pb=Number(s.pieceBox)||0;
+    if(!m||pb<=0) return;
+    const wrong=String(parseFloat(((parseFloat(m[1])/1000)*(parseFloat(m[2])/1000)*pb).toFixed(3)));
+    const right=calcSqmFromSpec(s.spec,s.pieceBox);
+    const cur=String(s.sqm==null?'':s.sqm).trim();
+    if(right!==null && cur===wrong && wrong!==right) s.sqm=right;
+  });
+  company.specsUnitFixed=true; save('so_company',company);
+}
+function renderSpecPresets(){
+  normalizeSpecPresets();
+  const box=$('specPresetList'); if(!box) return;
+  // 列表头：与下方行完全相同的栅格结构（末列放隐藏"删"按钮占位，保证前三列与输入框对齐）
+  const head='<div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-bottom:4px;font-size:11px;color:var(--sub)">'+
+    '<span style="padding-left:11px">规格</span><span style="padding-left:11px">片/箱</span><span style="padding-left:11px">平方米/箱</span>'+
+    '<button class="del" type="button" style="visibility:hidden" tabindex="-1">删</button></div>';
+  box.innerHTML=head+(company.specs||[]).map((s,i)=>
+    '<div class="sp-row" style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-bottom:6px">'+
+      '<input class="sp-spec" value="'+esc(s.spec)+'" placeholder="规格，如 800x800mm" style="font-size:12px">'+
+      '<input class="sp-pb" type="number" step="1" value="'+esc(s.pieceBox)+'" placeholder="片/箱" style="font-size:12px">'+
+      '<input class="sp-sqm" type="number" step="0.01" value="'+esc(s.sqm)+'" placeholder="㎡/箱，自动算" style="font-size:12px">'+
+      '<button type="button" class="del sp-del">删</button>'+
+    '</div>').join('');
+  box.querySelectorAll('.sp-row').forEach(row=>{
+    const specI=row.querySelector('.sp-spec'), pbI=row.querySelector('.sp-pb'), sqmI=row.querySelector('.sp-sqm');
+    // 填了规格和片数后自动算㎡/箱；仍可手动改，改动规格/片数会重新计算
+    const autoCalc=()=>{ const v=calcSqmFromSpec(specI.value,pbI.value); if(v!==null) sqmI.value=v; };
+    specI.addEventListener('input',autoCalc);
+    pbI.addEventListener('input',autoCalc);
+  });
+  box.querySelectorAll('.sp-del').forEach((btn,i)=>{
+    btn.addEventListener('click',()=>{
+      company.specs=(company.specs||[]).filter((_,idx)=>idx!==i);
+      save('so_company',company); renderSpecPresets(); toast('已删除，开单页快捷按钮同步更新');
+    });
+  });
+}
+function addSpecPreset(){
+  company.specs=(company.specs||[]).concat([{spec:'',pieceBox:'',sqm:''}]);
+  save('so_company',company); renderSpecPresets();
+}
+function collectSpecPresets(){
+  const rows=document.querySelectorAll('#specPresetList .sp-row');
+  return [...rows].map(row=>({
+    spec:row.querySelector('.sp-spec').value.trim(),
+    pieceBox:row.querySelector('.sp-pb').value.trim(),
+    sqm:row.querySelector('.sp-sqm').value.trim()
+  })).filter(s=>s.spec);
+}
+/* 产品名称预设：设置页可增删改，存于 company.namePresets，开单页点名称自动填入 */
+const DEFAULT_NAME_PRESETS=['地砖','墙砖','马赛克','水磨石砖','瓷片'];
+function namePresets(){ return (company.namePresets||[]).filter(s=>String(s.name||'').trim()); }
+function renderNamePresets(){
+  const box=$('namePresetList'); if(!box) return;
+  box.innerHTML=(company.namePresets||[]).map((s,i)=>
+    '<div class="np-row" style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:6px">'+
+      '<input class="np-name" value="'+esc(s.name)+'" placeholder="名称，如 地砖" style="font-size:12px">'+
+      '<button type="button" class="del np-del">删</button>'+
+    '</div>').join('');
+  box.querySelectorAll('.np-del').forEach((btn,i)=>{
+    btn.addEventListener('click',()=>{
+      company.namePresets=(company.namePresets||[]).filter((_,idx)=>idx!==i);
+      save('so_company',company); renderNamePresets(); toast('已删除，开单页快捷按钮同步更新');
+    });
+  });
+}
+function addNamePreset(){
+  company.namePresets=(company.namePresets||[]).concat([{name:''}]);
+  save('so_company',company); renderNamePresets();
+}
+function collectNamePresets(){
+  const rows=document.querySelectorAll('#namePresetList .np-row');
+  return [...rows].map(row=>({name:row.querySelector('.np-name').value.trim()})).filter(s=>s.name);
+}
+// 从规格文字解析单块尺寸（换算成米）：识别 mm / cm / m 及中文单位，支持两数后各带单位；无单位按 mm
+function specSize(spec){
+  const s=String(spec||'').toLowerCase().replace(/[×＊*]/g,'x').replace(/\s+/g,'');
+  const m=s.match(/([\d.]+)(mm|cm|m|毫米|厘米|米)?x([\d.]+)(mm|cm|m|毫米|厘米|米)?/);
+  if(!m) return null;
+  const a=parseFloat(m[1]), b=parseFloat(m[3]);
+  if(!a||!b) return null;
+  const u=m[4]||m[2]||'';
+  let div=1000;                                   // 无单位默认按毫米
+  if(u==='cm'||u==='厘米') div=100;
+  else if(u==='m'||u==='米') div=1;
+  return {w:a/div,h:b/div};
+}
+// 自动算每箱㎡：单块面积 × 片数；规格解析不到则用预设值；四舍五入保留 3 位小数且不补 0（与设置页规格预设一致）
+function calcSqmPerBox(spec, pieceBox, presetSqm){
+  const n=Number(pieceBox)||0, sz=specSize(spec);
+  if(sz&&n) return String(parseFloat((sz.w*sz.h*n).toFixed(3)));
+  return presetSqm||'';
+}
+// 总㎡ = 箱数 × 每箱㎡
+function totalSqm(it){ return (Number(it.boxes)||0)*(Number(it.sqmPerBox)||0); }
+function priceModeInfo(v){ return PRICE_MODES[v]||PRICE_MODES.sqm; }
+function priceModeOptions(sel){
+  // 旧单据遗留的计价方式（如 套/吨）仍保留在下拉中显示，避免选项丢失
+  const keys=SELECTABLE_MODES.includes(sel)?SELECTABLE_MODES:SELECTABLE_MODES.concat([sel]);
+  return keys.map(k=>'<option value="'+k+'"'+(sel===k?' selected':'')+'>按'+PRICE_MODES[k].label+'计价</option>').join('');
+}
+let company = load('so_company', {company:'',title:'销售单',phone:'',addr:'',logo:'',bankname:'',account:'',bankBranch:'',bank:'',qrcode:'',maker:'',priceMode:'sqm'});
+let history = load('so_history', []);
+let curItems = [];
+let curQrMake = ''; // 本单临时收款码（留空则用默认）
+let curLogoMake = ''; // 本单临时 Logo（留空则用默认）
+let curFees = []; // 本单费用行（运费/打托费等，独立于产品行，不含瓷砖字段）
+let curImages = []; // 本单产品图片（可无限张，随单据保存在底部横排）
+let curHistId = null; // 当前单据对应的历史记录 id（载入历史后保存/导出即更新原记录，不新增重复）
+
+function load(k,def){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ toast('存储空间不足'); return false; } }
+
+function getItemHTML(it){
+  const pm=priceModeInfo(it.priceMode||company.priceMode||'sqm');
+  const pt=pm.priceTitle;
+  return '<div class="item" data-id="'+it.id+'">'+
+    '<div class="item-head"><b>产品</b>'+
+      '<span class="mode-wrap"><span class="mode-lbl">计价</span><select class="mode-sel" data-k="priceMode">'+priceModeOptions(it.priceMode||company.priceMode||'sqm')+'</select></span>'+
+      '<button class="del" onclick="delItem(\''+it.id+'\')">删除</button></div>'+
+    '<div class="field"><label>产品名称</label><input data-k="name" value="'+esc(it.name)+'" placeholder="从下方选择或自行输入"></div>'+
+    '<div class="name-quick" style="display:flex;gap:5px;flex-wrap:wrap;margin:-2px 0 10px">'+
+      namePresets().map(s=>'<button type="button" class="btn btn-line btn-sm name-btn'+(it.name===s.name?' active':'')+'" data-name="'+esc(s.name)+'">'+esc(s.name)+'</button>').join('')+
+    '</div>'+
+    '<div class="three">'+
+      '<div class="field"><label>型号</label><input data-k="model" value="'+esc(it.model)+'" placeholder="型号"></div>'+
+      '<div class="field"><label>规格</label><input data-k="spec" value="'+esc(it.spec)+'" placeholder="规格"></div>'+
+      '<div class="field"><label>单位</label><input data-k="unit" value="'+esc(it.unit)+'" placeholder="m²/片/箱"></div>'+
+    '</div>'+
+    '<div class="spec-quick" style="display:flex;gap:5px;flex-wrap:wrap;margin:-2px 0 10px">'+
+      specPresets().map(s=>'<button type="button" class="btn btn-line btn-sm spec-btn'+(it.spec===s.spec?' active':'')+'" data-spec="'+esc(s.spec)+'">'+esc(s.spec)+'</button>').join('')+
+    '</div>'+
+    '<div class="three">'+
+      '<div class="field"><label>片/箱</label><input data-k="pieceBox" type="number" step="1" inputmode="numeric" value="'+esc(it.pieceBox)+'" placeholder="如 20"></div>'+
+      '<div class="field"><label>箱数</label><input data-k="boxes" type="number" step="1" inputmode="numeric" value="'+esc(it.boxes)+'" placeholder="如 5"></div>'+
+      '<div class="field"><label>每箱重(kg)</label><input data-k="boxWeight" type="number" step="0.01" value="'+esc(it.boxWeight)+'" placeholder="如 45"></div>'+
+    '</div>'+
+    '<div class="two">'+
+      '<div class="field"><label>㎡/箱</label><input data-k="sqmPerBox" type="number" step="0.01" value="'+esc(it.sqmPerBox)+'" placeholder="如 1.44"></div>'+
+      '<div class="field"><label>总㎡</label><input data-k="totalSqm" value="'+esc(it.totalSqm)+'" readonly style="color:var(--primary);font-weight:600"></div>'+
+    '</div>'+
+    '<div class="three">'+
+      '<div class="field"><label>'+pm.qtyTitle+'</label><input data-k="qty" type="number" step="0.01" value="'+it.qty+'" placeholder="'+pm.holder+'"></div>'+
+      '<div class="field"><label>'+pt+'</label><input data-k="price" type="number" step="0.01" value="'+it.price+'" placeholder="0"></div>'+
+      '<div class="field"><label>金额</label><input data-k="amount" value="'+money(it.price*it.qty)+'" readonly style="color:var(--primary);font-weight:600"></div>'+
+    '</div>'+
+    '<div class="pack-line" data-pack="'+it.id+'"></div>'+
+  '</div>';
+}
+function newItem(){ return {id:uid(),priceMode:company.priceMode||'sqm',unit:priceModeInfo(company.priceMode||'sqm').unit,name:'',spec:'',model:'',pieceBox:'',boxes:'',boxWeight:'',sqmPerBox:'',totalSqm:'',price:'',qty:''}; }
+// 规格快捷按钮高亮状态：与该产品行当前规格一致时高亮，其余浅灰
+function updateSpecBtns(box, it){
+  box.querySelectorAll('.spec-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-spec')===it.spec));
+}
+// 名称快捷按钮高亮状态：与该产品行当前名称一致时高亮，其余浅灰
+function updateNameBtns(box, it){
+  box.querySelectorAll('.name-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-name')===it.name));
+}
+function renderItems(){
+  $('items').innerHTML = curItems.map(getItemHTML).join('');
+  $('items').querySelectorAll('.item').forEach(box=>{
+    const it=curItems.find(x=>x.id===box.dataset.id);
+    if(it){
+      // 单位为空时按当前计价方式补默认单位（如 平方米→m²）
+      if(!it.unit){
+        const u=priceModeInfo(it.priceMode||company.priceMode||'sqm').unit;
+        if(u){ it.unit=u; const uEl=box.querySelector('[data-k="unit"]'); if(uEl) uEl.value=u; }
+      }
+      syncSqm(box,it); updatePackLine(box,it); updateSpecBtns(box,it); updateNameBtns(box,it);
+    }
+  });
+  $('items').querySelectorAll('input,select').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const box=inp.closest('.item'); const id=box.dataset.id;
+      const it=curItems.find(x=>x.id===id); if(!it) return;
+      const k=inp.dataset.k;
+      if(k==='amount') return;
+      // 本行计价方式切换：单位按计价方式自动填充，数量按新计价方式重算，重绘该行
+      if(k==='priceMode'){
+        const oldMode=it.priceMode||company.priceMode||'sqm';
+        it.priceMode=inp.value;
+        // 单位：为空或等于旧计价方式的默认单位时才覆盖，用户自填的单位保留
+        const oldUnit=PRICE_MODES[oldMode]?PRICE_MODES[oldMode].unit:'';
+        if(!it.unit || it.unit===oldUnit) it.unit=PRICE_MODES[it.priceMode].unit||'';
+        // 数量：按新计价方式从已有数据重算（算不出则清空，避免残留旧单位数值）
+        if(it.priceMode==='sqm') it.qty=it.totalSqm||'';
+        else if(it.priceMode==='piece') it.qty=(Number(it.boxes)&&Number(it.pieceBox))?String(Number(it.boxes)*Number(it.pieceBox)):'';
+        else if(it.priceMode==='box') it.qty=it.boxes||'';
+        else it.qty='';
+        renderItems(); updateTotal(); saveDraft();
+        return;
+      }
+      it[k]=inp.value;
+      if(k==='price'||k==='qty'){
+        box.querySelector('[data-k="amount"]').value = money((Number(it.price)||0)*(Number(it.qty)||0));
+      }
+      if(k==='boxes'||k==='sqmPerBox') syncSqm(box, it);
+      // 手动改规格或片/箱时自动重算 ㎡/箱（3 位小数不补 0，与设置页规格预设一致）；算不出则保留原值
+      if(k==='spec'||k==='pieceBox'){
+        const preset=specPresets().find(x=>x.spec===it.spec);
+        const sqm=calcSqmPerBox(it.spec, it.pieceBox, preset?preset.sqm:'');
+        if(sqm){
+          it.sqmPerBox=sqm;
+          const sEl=box.querySelector('[data-k="sqmPerBox"]');
+          if(sEl) sEl.value=sqm;
+        }
+        syncSqm(box,it);
+        if(k==='spec') updateSpecBtns(box,it);
+      }
+      if(k==='name') updateNameBtns(box,it);
+      updatePackLine(box, it);
+      updateTotal();
+    });
+  });
+  // 规格快捷按钮：点击带入规格并自动填对应片/箱；再点一次取消（恢复占位符）
+  $('items').querySelectorAll('.spec-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const box=btn.closest('.item');
+      const it=curItems.find(x=>x.id===box.dataset.id); if(!it) return;
+      const spec=btn.getAttribute('data-spec');
+      if(it.spec===spec){
+        // 取消：清空该按钮带入的 规格/片箱/每箱㎡ 及自动计算的数量
+        it.spec=''; it.pieceBox=''; it.sqmPerBox=''; it.qty='';
+        ['spec','pieceBox','sqmPerBox','qty'].forEach(k=>{
+          const el=box.querySelector('[data-k="'+k+'"]'); if(el) el.value='';
+        });
+        syncSqm(box,it);
+        const aEl=box.querySelector('[data-k="amount"]');
+        if(aEl) aEl.value=money((Number(it.price)||0)*(Number(it.qty)||0));
+        updateSpecBtns(box,it);
+        updatePackLine(box,it);
+        updateTotal(); saveDraft();
+        return;
+      }
+      const preset=specPresets().find(x=>x.spec===spec)||{pieceBox:'',sqm:''};
+      it.spec=spec; it.pieceBox=preset.pieceBox;
+      it.sqmPerBox=calcSqmPerBox(spec, it.pieceBox, preset.sqm);
+      box.querySelector('[data-k="spec"]').value=spec;
+      box.querySelector('[data-k="pieceBox"]').value=it.pieceBox;
+      box.querySelector('[data-k="sqmPerBox"]').value=it.sqmPerBox;
+      updateSpecBtns(box,it);
+      syncSqm(box,it);
+      updatePackLine(box,it);
+      updateTotal();
+      saveDraft();
+    });
+  });
+  // 名称快捷按钮：点击填入产品名称；再点一次取消（恢复占位符）
+  $('items').querySelectorAll('.name-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const box=btn.closest('.item');
+      const it=curItems.find(x=>x.id===box.dataset.id); if(!it) return;
+      const name=btn.getAttribute('data-name');
+      it.name=(it.name===name)?'':name;
+      box.querySelector('[data-k="name"]').value=it.name;
+      updateNameBtns(box,it);
+      saveDraft();
+    });
+  });
+  updateTotal();
+}
+// 同步数量：按平方米→数量=总㎡；按片→总片数=箱数×片/箱；按箱→总箱数=箱数；其余方式不自动算
+function syncSqm(box, it){
+  it.totalSqm=totalSqm(it)?String(parseFloat(totalSqm(it).toFixed(3))):'';
+  const tEl=box.querySelector('[data-k="totalSqm"]');
+  if(tEl) tEl.value=it.totalSqm;
+  const mode=it.priceMode||company.priceMode||'sqm';
+  let auto='';
+  if(mode==='sqm') auto=it.totalSqm;
+  else if(mode==='piece') auto=(Number(it.boxes)&&Number(it.pieceBox))?String(Number(it.boxes)*Number(it.pieceBox)):'';
+  else if(mode==='box') auto=it.boxes?String(Number(it.boxes)):'';
+  if(auto){
+    it.qty=auto;
+    const qEl=box.querySelector('[data-k="qty"]');
+    if(qEl) qEl.value=it.qty;
+    const aEl=box.querySelector('[data-k="amount"]');
+    if(aEl) aEl.value=money((Number(it.price)||0)*(Number(it.qty)||0));
+  }
+}
+function updatePackLine(box, it){
+  const el=box.querySelector('.pack-line'); if(!el) return;
+  const boxes=Number(it.boxes)||0, ppb=Number(it.pieceBox)||0, w=Number(it.boxWeight)||0, ts=totalSqm(it);
+  if(!boxes && !ppb && !w && !ts){ el.textContent=''; return; }
+  const bits=[];
+  if(boxes) bits.push('箱数 '+boxes);
+  if(boxes&&ppb) bits.push('共 '+(boxes*ppb)+' 片');
+  if(ts) bits.push('共 '+(+ts.toFixed(3))+' ㎡');
+  if(boxes&&w) bits.push('重量 '+(boxes*w)+' kg');
+  el.textContent=bits.join('　·　');
+}
+function delItem(id){ curItems=curItems.filter(x=>x.id!==id); renderItems(); }
+function addItem(){ curItems.push(newItem()); renderItems(); }
+/* 费用行（运费/打托费等）：与瓷砖产品行完全分离，数量 × 单价 = 金额自动算；点预设自动带单位 */
+const FEE_PRESETS=[{name:'运费',unit:'票'},{name:'打托费',unit:'个'},{name:'搬运费',unit:'票'},{name:'税费',unit:'票'},{name:'其他',unit:''}];
+function newFee(){ return {id:uid(),name:'',unit:'',qty:'',price:'',amount:''}; }
+function feeAmount(f){ const q=Number(f.qty)||0,p=Number(f.price)||0; return (q&&p)?String(Math.round(q*p*100)/100):(f.amount||''); }
+function getFeeHTML(f){
+  f.amount=feeAmount(f);
+  return '<div class="item fee" data-id="'+f.id+'">'+
+    '<div class="item-head"><b>费用（数量 × 单价）</b><button class="del" onclick="delFee(\''+f.id+'\')">删除</button></div>'+
+    '<div class="field"><label>费用名称</label><input data-k="name" value="'+esc(f.name)+'" placeholder="如 运费"></div>'+
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;margin:-2px 0 10px">'+
+      FEE_PRESETS.map(s=>'<button type="button" class="btn btn-line btn-sm fee-btn" data-fee="'+s.name+'">'+s.name+'</button>').join('')+
+    '</div>'+
+    '<div class="three">'+
+      '<div class="field"><label>数量</label><input data-k="qty" type="number" step="0.01" inputmode="decimal" value="'+esc(f.qty)+'" placeholder="如 1"></div>'+
+      '<div class="field"><label>单位</label><input data-k="unit" value="'+esc(f.unit)+'" placeholder="票/个"></div>'+
+      '<div class="field"><label>单价（元）</label><input data-k="price" type="number" step="0.01" inputmode="decimal" value="'+esc(f.price)+'" placeholder="如 200"></div>'+
+    '</div>'+
+    '<div class="field"><label>金额（元，自动 = 数量 × 单价）</label><input data-k="amount" type="number" step="0.01" value="'+esc(f.amount)+'" readonly style="color:var(--primary);font-weight:600"></div>'+
+  '</div>';
+}
+function renderFees(){
+  $('fees').innerHTML=curFees.map(getFeeHTML).join('');
+  $('fees').querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const box=inp.closest('.fee'); const f=curFees.find(x=>x.id===box.dataset.id); if(!f)return;
+      const k=inp.dataset.k; if(k==='amount') return;
+      f[k]=inp.value;
+      if(k==='qty'||k==='price'){
+        f.amount=feeAmount(f);
+        const aEl=box.querySelector('[data-k="amount"]'); if(aEl) aEl.value=f.amount;
+      }
+      updateTotal(); saveDraft();
+    });
+  });
+  $('fees').querySelectorAll('.fee-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const box=btn.closest('.fee'); const f=curFees.find(x=>x.id===box.dataset.id); if(!f)return;
+      const preset=FEE_PRESETS.find(s=>s.name===btn.getAttribute('data-fee'))||{};
+      f.name=preset.name||btn.getAttribute('data-fee');
+      // 单位：为空或等于其他预设单位时自动带入；用户自填的单位保留
+      if(!f.unit || FEE_PRESETS.some(s=>s.unit===f.unit)) f.unit=preset.unit||'';
+      box.querySelector('[data-k="name"]').value=f.name;
+      box.querySelector('[data-k="unit"]').value=f.unit;
+      updateTotal(); saveDraft();
+    });
+  });
+  updateTotal();
+}
+function addFee(){ curFees.push(newFee()); renderFees(); }
+function delFee(id){ curFees=curFees.filter(x=>x.id!==id); renderFees(); saveDraft(); }
+
+function collectForm(){
+  return {
+    no:$('f_no').value.trim(), date:$('f_date').value,
+    company:$('f_company').value.trim(), title:$('f_title').value.trim(),
+    phone:$('f_phone').value.trim(), addr:$('f_addr').value.trim(), logo:curLogoMake,
+    customer:$('f_customer').value.trim(), contact:$('f_contact').value.trim(),
+    priceMode:(curItems[0]&&curItems[0].priceMode)||company.priceMode||'sqm',
+    remark:$('f_remark').value.trim(),
+    maker:$('f_maker').value.trim(),
+    bankname:$('f_bankname').value.trim(),
+    account:$('f_account').value.trim(),
+    bankBranch:$('f_bankBranch').value.trim(),
+    qrcode:curQrMake,
+    images:curImages.slice(),
+    items:curItems.map(it=>({name:it.name,spec:it.spec,model:it.model,unit:it.unit,pieceBox:it.pieceBox,boxes:it.boxes,boxWeight:it.boxWeight,sqmPerBox:it.sqmPerBox,totalSqm:totalSqm(it)?String(parseFloat(totalSqm(it).toFixed(3))):'',price:it.price,qty:it.qty,priceMode:it.priceMode||''}))
+      .concat(curFees.filter(f=>String(f.name||'').trim()).map(f=>{
+        const price=(f.price!==undefined&&String(f.price).trim()!=='')?f.price:(f.amount||'');
+        return {name:f.name,spec:'',model:'',unit:f.unit||'',pieceBox:'',boxes:'',boxWeight:'',sqmPerBox:'',totalSqm:'',
+          price:price,qty:String(f.qty&&String(f.qty).trim()!==''?f.qty:1),_fee:true};
+      }))
+  };
+}
+function totalOf(data){ return data.items.reduce((s,it)=>s+(Number(it.price)||0)*(Number(it.qty)||0),0); }
+function packOf(data){
+  let boxes=0,pieces=0,weight=0;
+  data.items.forEach(it=>{
+    const b=Number(it.boxes)||0, pb=Number(it.pieceBox)||0, w=Number(it.boxWeight)||0;
+    boxes+=b; pieces+=b*pb; weight+=b*w;
+  });
+  return {boxes,pieces,weight};
+}
+function updateTotal(){ const t=totalOf(collectForm()); $('totalNum').textContent='¥'+money(t); $('totalCN').textContent=numToCN(t); }
+
+function fillForm(data){
+  curHistId=(data&&data.id)||null;
+  $('f_no').value=data.no||''; autoNo=data.no||''; $('f_date').value=data.date||today();
+  $('f_company').value=data.company||''; $('f_title').value=data.title||'';
+  $('f_phone').value=data.phone||''; $('f_addr').value=data.addr||'';
+  curLogoMake=data.logo||'';
+  $('logoPrevMake').innerHTML=curLogoMake?'<img src="'+curLogoMake+'" alt="logo">':'未上传';
+  $('f_customer').value=data.customer||''; $('f_contact').value=data.contact||'';
+  $('f_remark').value=data.remark||'';
+  $('f_maker').value=data.maker||''; $('f_bankname').value=data.bankname||'';
+  // 兼容旧版 bank（换行文本）：账号/开户行拆分填入
+  let acct=data.account||'', br=data.bankBranch||'';
+  if(!acct && !br && data.bank){
+    (data.bank||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{
+      if(/账号|帐号|卡号/i.test(s)) acct=s.replace(/^(账号|帐号|卡号)\s*[:：]?\s*/i,'').trim();
+      else br=s.replace(/^开户行\s*[:：]?\s*/,'').trim();
+    });
+  }
+  $('f_account').value=acct; $('f_bankBranch').value=br;
+  curQrMake=data.qrcode||'';
+  $('qrPrevMake').innerHTML=curQrMake?'<img src="'+curQrMake+'" alt="收款码">':'未上传';
+  curImages=Array.isArray(data.images)?data.images.filter(Boolean):[];
+  renderImages();
+  const allItems=(data.items&&data.items.length)?data.items:[];
+  const goods=allItems.filter(it=>!it._fee);
+  curItems=goods.length?goods.map(it=>({id:uid(),priceMode:data.priceMode||company.priceMode||'sqm',...it})):[newItem()];
+  // 费用行拆回编辑区；兼容旧版独立 fees 数据与旧"金额制"费用（无数量单价时金额带入单价、数量 1）
+  let feeSrc=allItems.filter(it=>it._fee).map(it=>{
+    const hasQty=it.qty&&String(it.qty).trim()!==''&&String(it.qty)!=='1';
+    return {name:it.name||'',unit:it.unit||'',qty:hasQty?it.qty:'1',price:it.price||'',amount:''};
+  });
+  if(data.fees&&data.fees.length) feeSrc=feeSrc.concat(data.fees.map(f=>({name:f.name||'',unit:f.unit||'',qty:f.qty||'',price:f.price||'',amount:f.amount||''})));
+  curFees=feeSrc.map(f=>({id:uid(),...f}));
+  renderItems(); renderFees(); saveDraft();
+}
+/* ================= 单号自动生成 ================= */
+const CITY_PREFIX=['广州','深圳','北京','上海','天津','重庆','成都','杭州','南京','武汉','西安','苏州','东莞','佛山','珠海','中山','宁波','青岛','厦门','长沙','郑州','济南','合肥','福州','昆明','大连','沈阳','哈尔滨','长春','石家庄','太原','南昌','贵阳','南宁','兰州','无锡','常州','温州','嘉兴','金华','绍兴','台州','泉州','烟台','潍坊','淄博','威海','临沂','洛阳','湘潭','株洲','宜昌','襄阳','惠州','汕头','江门','肇庆','清远','揭阳','梅州','河源','云浮','茂名','湛江','韶关','阳江','潮州','汕尾','海口','三亚','徐州','南通','盐城','扬州','镇江','泰州','淮安','连云港','宿迁','芜湖','蚌埠','马鞍山','安庆','黄山','阜阳','宿州','六安','亳州','池州','宣城','铜陵','淮南','淮北','滁州'];
+const PROVINCES=['北京','天津','上海','重庆','河北','山西','辽宁','吉林','黑龙江','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','四川','贵州','云南','陕西','甘肃','青海','内蒙古','西藏','宁夏','新疆','香港','澳门','台湾'];
+// 从开头循环剥离行政区划（省/自治区→市→区县），只取真正的客户字号
+function stripRegion(name){
+  let s=String(name||'').trim();
+  let prev;
+  do{
+    prev=s;
+    for(const p of PROVINCES){ if(s.indexOf(p)===0){ s=s.slice(p.length); break; } }
+    s=s.replace(/^(省|自治区|特别行政区)/,'');
+    for(const c of CITY_PREFIX){ if(s.indexOf(c)===0){ s=s.slice(c.length); break; } }
+    s=s.replace(/^市/,'');
+    const m=/^([\u4e00-\u9fa5]{2,4})(区|县)/.exec(s);
+    if(m && s.length>m[0].length) s=s.slice(m[0].length);
+  }while(s!==prev && s.length>1);
+  return s;
+}
+let autoNo='';
+function firstPinyin(ch){
+  const fix={重:'c',长:'c',行:'h',厦:'x',曾:'z',查:'z',单:'s',解:'x'};
+  if(fix[ch]) return fix[ch].toUpperCase();
+  const base='阿八嚓哒鹅发旮哈讥咔垃妈拿哦啪七然撒塌挖昔压匝';
+  const letters='ABCDEFGHJKLMNOPQRSTWXYZ';
+  let idx=-1;
+  for(let i=0;i<base.length;i++){ if(ch.localeCompare(base[i],'zh-CN')>=0) idx=i; }
+  return idx>=0?letters[idx]:'';
+}
+function nameAbbr(name){
+  const raw=String(name||'').trim();
+  let s=stripRegion(raw);
+  if(!s || s===raw) s=s.replace(/[省市县区自治区]+/g,''); // 未识别的行政字样兜底
+  let abbr='';
+  for(const ch of s){
+    if(/[\u4e00-\u9fa5]/.test(ch)){ const p=firstPinyin(ch); if(p) abbr+=p; }
+    else if(/[A-Za-z]/.test(ch)){ abbr+=ch.toUpperCase(); }
+    if(abbr.length>=2) break;
+  }
+  return abbr||'KH';
+}
+function orderPrefix(cust,date){
+  const c=String(cust||'').trim();
+  if(!c) return '';
+  return nameAbbr(c)+String(date||today()).replace(/-/g,'').slice(2);
+}
+// 单号格式：客户缩写+日期 + -0 / -1 / -2 …，依次递增且跳过历史已用号码
+function nextOrderNo(cust,date){
+  const prefix=orderPrefix(cust,date);
+  if(!prefix) return '';
+  const used=(history||[]).map(h=>h.no||'');
+  const dr=load('so_draft',null); if(dr&&dr.no) used.push(dr.no);
+  const esc=prefix.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('^'+esc+'-(\\d+)$');
+  let max=-1;
+  for(const n of used){ const m=re.exec(String(n||'')); if(m) max=Math.max(max,parseInt(m[1],10)); }
+  return prefix+'-'+(max+1);
+}
+function genNo(){
+  const cust=$('f_customer').value.trim();
+  if(!cust){ $('f_no').value=''; autoNo=''; return ''; }
+  const no=nextOrderNo(cust,$('f_date').value||today());
+  $('f_no').value=no; autoNo=no;
+  return no;
+}
+// 每次生成单据时换一个新的可用单号；用户手填的自定义单号保持原样
+function ensureGeneratedNo(data){
+  const prefix=orderPrefix(data.customer,data.date||today());
+  if(!prefix){ data.no=''; return data; }
+  // 手填的自定义单号不覆盖；自动单号若已被历史占用则顺延
+  if(data.no && data.no!==autoNo && data.no.indexOf(prefix+'-')!==0) return data;
+  if(!data.no || data.no.indexOf(prefix+'-')!==0 || (history||[]).some(h=>h.no===data.no)){
+    data.no=nextOrderNo(data.customer,data.date||today());
+  }
+  $('f_no').value=data.no; autoNo=data.no; saveDraft();
+  return data;
+}
+function saveDraft(){ save('so_draft',collectForm()); }
+
+/* ================= 设置 ================= */
+function applyCompany(){
+  $('topCompany') && ($('topCompany').textContent = company.company ? (company.company+' · 离线可用') : '离线可用 · 数据仅存本机');
+  $('s_company').value=company.company||''; $('s_title').value=company.title||'销售单';
+  $('s_phone').value=company.phone||''; $('s_addr').value=company.addr||'';
+  $('s_priceMode').innerHTML=priceModeOptions(company.priceMode||'sqm');
+  $('s_maker').value=company.maker||'';
+  $('s_bankname').value=company.bankname||'';
+  // 兼容旧版 bank 拆分到新字段
+  let acct=company.account||'', br=company.bankBranch||'';
+  if(!acct && !br && company.bank){
+    (company.bank||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{
+      if(/账号|帐号|卡号/i.test(s)) acct=s.replace(/^(账号|帐号|卡号)\s*[:：]?\s*/i,'').trim();
+      else br=s.replace(/^开户行\s*[:：]?\s*/,'').trim();
+    });
+  }
+  $('s_account').value=acct; $('s_bankBranch').value=br;
+  // 开单页占位提示显示当前默认值，方便用户知道留空会得到什么
+  $('f_company').placeholder=company.company?('留空使用默认：'+company.company):'留空使用默认公司名';
+  $('f_title').placeholder=company.title?('留空使用默认：'+company.title):'留空使用默认标题';
+  $('f_phone').placeholder=company.phone?('留空使用默认：'+company.phone):'留空使用默认电话';
+  $('f_addr').placeholder=company.addr?('留空使用默认：'+company.addr):'留空使用默认地址';
+  $('f_maker').placeholder=company.maker?('留空使用默认：'+company.maker):'留空使用默认制单人';
+  $('f_bankname').placeholder=company.bankname?('留空使用默认：'+company.bankname):'留空使用默认户名';
+  $('f_account').placeholder=acct?('留空使用默认：'+acct):'留空使用默认账号';
+  $('f_bankBranch').placeholder=br?('留空使用默认：'+br):'留空使用默认开户行';
+  $('logoPrev').innerHTML = company.logo ? '<img src="'+company.logo+'" alt="logo">' : '未上传';
+  $('qrPrev').innerHTML = company.qrcode ? '<img src="'+company.qrcode+'" alt="收款码">' : '未上传';
+  renderSpecPresets();
+  renderNamePresets();
+}
+
+/* ================= 历史 ================= */
+function renderHistory(){
+  const list=$('histList');
+  if(!history.length){ list.innerHTML='<div class="empty"><div class="big">📋</div>还没有保存的单据</div>'; return; }
+  list.innerHTML = history.map(h=>{
+    const t=totalOf(h);
+    return '<div class="hist" data-id="'+h.id+'" style="cursor:pointer">'+
+      '<div class="info">'+
+        '<div class="t">'+esc(h.customer||'未填客户')+' · ¥'+money(t)+'</div>'+
+        '<div class="m">'+esc(h.no||'无单号')+' · '+esc(h.date||'')+' · '+esc(h.title||'')+'</div>'+
+      '</div><div class="ops">'+
+        '<button class="btn btn-line btn-sm" onclick="event.stopPropagation();openHist(\''+h.id+'\')">编辑</button>'+
+        '<button class="del" onclick="event.stopPropagation();delHist(\''+h.id+'\')">删</button>'+
+      '</div></div>';
+  }).join('');
+  // 点击整行直接打开该单据生成的图片
+  list.querySelectorAll('.hist').forEach(row=>{
+    row.addEventListener('click',()=>histImg(row.dataset.id));
+  });
+}
+function openHist(id){ const h=history.find(x=>x.id===id); if(!h)return; fillForm(h); switchPage('make'); toast('已载入，可修改后保存'); }
+function delHist(id){ if(!confirm('删除这条单据？'))return; history=history.filter(x=>x.id!==id); save('so_history',history); renderHistory(); }
+// 保存到历史：生成图片/PDF 传 alwaysNew=true，每次都新增一条，不替换旧单据；「保存草稿」仍更新已载入记录
+function saveToHistory(data, alwaysNew){
+  if(!data.customer && !data.items.some(i=>i.name)) return false;
+  const title=(data.title||company.title||'销售单');
+  if(!alwaysNew && curHistId){
+    const idx=history.findIndex(x=>x.id===curHistId);
+    if(idx>=0){ history[idx]={...data,id:curHistId,createdAt:Date.now(),title}; save('so_history',history); renderHistory(); return true; }
+  }
+  const id=uid();
+  curHistId=id;
+  history.unshift({...data,id,createdAt:Date.now(),title});
+  save('so_history',history); renderHistory();
+  return true;
+}
+// 历史单据生成图片：直接用历史数据绘制并弹预览，不动当前编辑内容
+async function histImg(id){
+  try{
+    const h=history.find(x=>x.id===id); if(!h)return;
+    const cv=await drawDoc(h, company);
+    cv.toBlob(b=>{
+      if(!b){ toast('生成失败'); return; }
+      window._imgBlob=b;
+      $('previewImg').src=URL.createObjectURL(b);
+      $('previewMask').classList.add('show');
+    },'image/png');
+  }catch(e){ toast('图片生成失败：'+e.message); }
+}
+
+/* ================= 单据 Canvas 绘制 ================= */
+function loadImage(src){ return new Promise(res=>{ if(!src){res(null);return;} const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; }); }
+
+async function drawDoc(data, companyInfo){
+  const W=1200, pad=64;
+  const rowH=56, headH=40;
+  const rows=data.items.length||1;
+  const pk=packOf(data);
+  const showPack=pk.boxes>0||pk.pieces>0||pk.weight>0;
+  // 收款与制单信息：本单填写优先，留空回退到设置页默认值
+  const maker=(data.maker||'').trim()||(companyInfo.maker||'').trim();
+  const bankname=(data.bankname||'').trim()||(companyInfo.bankname||'').trim();
+  // 账号 / 开户行：本单填写优先，留空回退默认值；再兼容旧版 bank 换行文本
+  function bankParts(src){
+    let a=(src.account||'').trim(), b=(src.bankBranch||'').trim();
+    if(!a && !b && src.bank){
+      (src.bank||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{
+        if(/账号|帐号|卡号/i.test(s)) a=s.replace(/^(账号|帐号|卡号)\s*[:：]?\s*/i,'').trim();
+        else b=s.replace(/^开户行\s*[:：]?\s*/,'').trim();
+      });
+    }
+    return {a,b};
+  }
+  const dPart=bankParts(data), cPart=bankParts(companyInfo);
+  const account=dPart.a||cPart.a;
+  const branch=dPart.b||cPart.b;
+  const qrSrc=data.qrcode||companyInfo.qrcode;
+  const hasQr=!!qrSrc;
+  const bankLines=[];
+  if(bankname) bankLines.push('户名：'+bankname);
+  if(account) bankLines.push('账号：'+account);
+  if(branch) bankLines.push('开户行：'+branch);
+  const hasBank=bankLines.length>0;
+  // 抬头信息：本单填写优先，留空回退到设置页默认值
+  const docCompany=(data.company||'').trim()||(companyInfo.company||'').trim();
+  const docTitle=(data.title||'').trim()||(companyInfo.title||'').trim()||'销售单';
+  const docPhone=(data.phone||'').trim()||(companyInfo.phone||'').trim();
+  const docAddr=(data.addr||'').trim()||(companyInfo.addr||'').trim();
+  const docLogo=data.logo||companyInfo.logo;
+  // 头部高度按实际内容逐行累加，避免公司名/地址/电话/单据标题互相重叠
+  // 地址在上、电话在下
+  const contactLines=[docAddr,docPhone].filter(Boolean);
+  const TITLE_H=66;
+  let cursorY=pad;
+  let companyY=0;
+  const contactY=[];
+  const logoH=docLogo?88:0;
+  if(logoH) cursorY+=logoH+8;
+  if(docCompany){ companyY=cursorY+30; cursorY+=44; }
+  contactLines.forEach(()=>{ contactY.push(cursorY+18); cursorY+=30; });
+  cursorY+=14;
+  const headBlock=(cursorY-pad)+TITLE_H;
+  // 底部收款区高度自适应
+  let footBlock=0;
+  if(hasQr) footBlock=Math.max(footBlock,170);
+  if(hasBank) footBlock=Math.max(footBlock, bankLines.length*26+10);
+  if(hasQr||hasBank) footBlock+=18;
+  // 产品图片区：位于收款信息/制单人下方，无图片则完全不留位
+  const imgs=Array.isArray(data.images)?data.images.filter(Boolean):[];
+  const imgTw=W/8, imgTh=imgTw*0.75, imgGap=8;
+  const imgPerRow=Math.max(1,Math.floor((W-2*pad+imgGap)/(imgTw+imgGap)));
+  const imgRows=imgs.length?Math.ceil(imgs.length/imgPerRow):0;
+  const imgBlock=imgs.length?(24+imgRows*(imgTh+imgGap)+2):0; // 首行"产品图片"标题 + 缩略图行
+  const remarkText=(data.remark||'').trim();
+  const remarkLines=remarkText?Math.min(4,Math.max(1,Math.ceil(remarkText.length/40)||1)):0;
+  // 表格末尾新增一行“合计”（放大金额 + 总重量），占用一行高度
+  const totalRowH=rowH;
+  // 始终保留“备注：”标签；没填内容时只留标签位置，不再空出整行
+  const afterTableReserve=remarkText?(130+remarkLines*26):112;
+  const H = pad + headBlock + 78 + headH + rows*rowH + totalRowH + afterTableReserve + footBlock + imgBlock + pad + 40;
+  const cv=document.createElement('canvas');
+  const dpr=2; cv.width=W*dpr; cv.height=H*dpr;
+  const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#1b1f2a'; ctx.strokeStyle='#d0d6e0'; ctx.lineWidth=1;
+
+  // 顶部：Logo + 公司名（本单优先，留空自适应，不留空行）
+  let logoDrawn=false;
+  if(docLogo){
+    const im=await loadImage(docLogo);
+    if(im){ const mh=88, mw=Math.min(mh, im.width/im.height*mh); ctx.drawImage(im,pad,pad,mw,mh); logoDrawn=true; }
+  }
+  // 文字过长时自动缩小字号，防止超出纸张宽度
+  function fitFont(text,maxSize,minSize,maxWidth,bold){
+    let s=maxSize;
+    for(;s>minSize;s-=2){
+      ctx.font=(bold?'bold ':'')+s+'px "PingFang SC",sans-serif';
+      if(ctx.measureText(text).width<=maxWidth) break;
+    }
+    ctx.font=(bold?'bold ':'')+s+'px "PingFang SC",sans-serif';
+  }
+  ctx.textAlign='center';
+  if(docCompany){
+    fitFont(docCompany,34,20,W-2*pad,true); ctx.fillStyle='#1b1f2a';
+    ctx.fillText(docCompany, W/2, companyY);
+  }
+  contactLines.forEach((line,i)=>{
+    fitFont(line,18,13,W-2*pad,false); ctx.fillStyle='#6b7280';
+    ctx.fillText(line, W/2, contactY[i]);
+  });
+  let y=pad+headBlock-TITLE_H;
+  fitFont(docTitle,44,26,W-2*pad,true); ctx.fillStyle='#1b1f2a';
+  ctx.fillText(docTitle, W/2, y+34);
+  y+=TITLE_H;
+  ctx.textAlign='left'; ctx.fillStyle='#1b1f2a';
+
+  // 单据信息条
+  y += 12;
+  ctx.font='20px "PingFang SC",sans-serif'; ctx.fillStyle='#374151';
+  ctx.fillText('客户：'+(data.customer||'—'), pad, y);
+  ctx.textAlign='right'; ctx.fillText('单号：'+(data.no||'—'), W-pad, y); ctx.textAlign='left';
+  y += 34;
+  ctx.fillText('联系方式：'+(data.contact||'—'), pad, y);
+  ctx.textAlign='right'; ctx.fillText('日期：'+(data.date||''), W-pad, y); ctx.textAlign='left';
+
+  // 表格
+  y += 24;
+  // 数量列表头固定为"数量"（不随计价方式变成 总片数/总箱数 等）
+  const goodsItems=(data.items||[]).filter(x=>!x._fee);
+  const modes=[...new Set(goodsItems.map(x=>x.priceMode||data.priceMode||'sqm'))];
+  const mixed=modes.length>1;
+  const effMode=mixed?'qty':(modes[0]||data.priceMode||'sqm');
+  // 数量合计：仅当所有商品行计价方式统一时统计（费用行不计入，避免混入票/个）
+  const qtyTotal=!mixed&&goodsItems.length?goodsItems.reduce((s,x)=>s+(Number(x.qty)||0),0):null;
+  const priceTitle='单价'; // 无论采用哪种计价方式，单据表头统一只显示“单价”
+  let cols;
+  if(showPack){
+    // 列宽合计 1072（= 可用画布宽度），按“表头文字 + 数值位数”分配：
+    // 片/箱 62→78（表头不再被截）、单价 122→90、总重量 100→130（表头完整）、金额 135→148
+    cols=[ {t:'产品名称',w:160}, {t:'型号',w:105}, {t:'规格',w:165}, {t:'片/箱',w:78}, {t:'箱数',w:68}, {t:'数量',w:80}, {t:'单位',w:48}, {t:priceTitle,w:90}, {t:'金额',w:148}, {t:'总重量(kg)',w:130} ];
+  }else{
+    // 无包装列时把省下的宽度给产品/规格/金额，单价收窄到够用即可
+    cols=[ {t:'产品名称',w:225}, {t:'型号',w:130}, {t:'规格',w:247}, {t:'数量',w:100}, {t:'单位',w:70}, {t:priceTitle,w:110}, {t:'金额',w:190} ];
+  }
+  const totalW=cols.reduce((s,c)=>s+c.w,0);
+  const scaleX=(W-2*pad)/totalW;
+  cols.forEach(c=>c.w*=scaleX);
+
+  ctx.fillStyle='#6e6e78'; ctx.fillRect(pad,y,W-2*pad,headH);
+  ctx.fillStyle='#ffffff'; ctx.font='bold 19px "PingFang SC",sans-serif';
+  let x=pad;
+  cols.forEach(c=>{ ctx.textAlign='center'; ctx.fillText(c.t, x+c.w/2, y+26); x+=c.w; });
+  y+=headH;
+
+  ctx.fillStyle='#1b1f2a'; ctx.font='18px "PingFang SC",sans-serif';
+  data.items.forEach((it,i)=>{
+    if(i%2===1){ ctx.fillStyle='#fafbfc'; ctx.fillRect(pad,y,W-2*pad,rowH); }
+    ctx.fillStyle='#1b1f2a';
+    const vals=[ it.name||'', it.model||'', it.spec||'' ];
+    if(showPack){
+      vals.push(it.pieceBox?String(it.pieceBox):'', it.boxes?String(it.boxes):'');
+    }
+    // 数量 → 单位 → 单价 → 金额
+    vals.push((it.qty!==''&&it.qty!=null)?String(it.qty):'', it.unit||'', (it.price!==''&&it.price!=null)?money(it.price):'', money((Number(it.price)||0)*(Number(it.qty)||0)));
+    if(showPack){
+      const tw=(Number(it.boxes)||0)*(Number(it.boxWeight)||0);
+      vals.push(tw?String(+tw.toFixed(2)):''); // 总重量 = 箱数×每箱重
+    }
+    let xx=pad;
+    vals.forEach((v,ci)=>{
+      ctx.textAlign = ci===0?'left':'center';
+      let str=String(v), max=cols[ci].w-16;
+      while(ctx.measureText(str).width>max && str.length>1) str=str.slice(0,-1);
+      if(str!==String(v)) str=str.slice(0,-1)+'…';
+      ctx.fillText(str, ci===0?xx+10:xx+cols[ci].w/2, y+rowH/2+6);
+      xx+=cols[ci].w;
+    });
+    ctx.strokeStyle='#e6e9ef'; ctx.beginPath(); ctx.moveTo(pad,y+rowH); ctx.lineTo(W-pad,y+rowH); ctx.stroke();
+    y+=rowH;
+  });
+
+  // 合计行：嵌入表格末行，金额放大、重量合计归列；无重量数据时对应单元格留空
+  const total=totalOf(data);
+  ctx.fillStyle='#f1f2f5'; ctx.fillRect(pad,y,W-2*pad,totalRowH);
+  ctx.strokeStyle='#d0d6e0'; ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-pad,y); ctx.stroke();
+  // 计算各列左边界，便于把合计值对齐到对应列
+  const colLeft=[]; let acc=pad;
+  cols.forEach(c=>{ colLeft.push(acc); acc+=c.w; });
+  let labelX=pad+10;
+  ctx.textAlign='left'; ctx.font='bold 20px "PingFang SC",sans-serif'; ctx.fillStyle='#1b1f2a';
+  ctx.fillText('合计', labelX, y+totalRowH/2+7);
+  // 合计行数值统一居中，与数据行对齐（数据行除首列外均为居中）
+  // 金额列：放大显示，数字过长时自动缩字号
+  const amountIdx=showPack?8:6;
+  const amtTxt='¥'+money(total);
+  ctx.textAlign='center'; fitFont(amtTxt,30,18,cols[amountIdx].w-14,true); ctx.fillStyle='#2b2b30';
+  ctx.fillText(amtTxt, colLeft[amountIdx]+cols[amountIdx].w/2, y+totalRowH/2+11);
+  // 箱数列（仅包装模式）：箱数合计，纯数字无单位
+  if(showPack){
+    const boxIdx=4;
+    const boxTxt=pk.boxes>0?String(pk.boxes):'';
+    ctx.textAlign='center'; fitFont(boxTxt||'x',22,13,cols[boxIdx].w-12,true); ctx.fillStyle='#2b2b30';
+    ctx.fillText(boxTxt, colLeft[boxIdx]+cols[boxIdx].w/2, y+totalRowH/2+8);
+  }
+  // 数量列：计价方式统一时统计数量合计（纯数字，无单位无括号）；混合计价留空
+  if(qtyTotal!==null){
+    const qtyIdx=showPack?5:3;
+    const qTxt=String(+qtyTotal.toFixed(2));
+    ctx.textAlign='center'; fitFont(qTxt,22,13,cols[qtyIdx].w-12,true); ctx.fillStyle='#2b2b30';
+    ctx.fillText(qTxt, colLeft[qtyIdx]+cols[qtyIdx].w/2, y+totalRowH/2+8);
+  }
+  // 总重量列（仅包装模式）：所有商品行箱数×每箱重之和
+  if(showPack){
+    const weightIdx=cols.length-1;
+    const wtTxt=pk.weight>0?(+pk.weight.toFixed(2))+'(kg)':'';
+    ctx.textAlign='center'; fitFont(wtTxt||'x',22,13,cols[weightIdx].w-14,true); ctx.fillStyle='#2b2b30';
+    ctx.fillText(wtTxt, colLeft[weightIdx]+cols[weightIdx].w/2, y+totalRowH/2+8);
+  }
+  ctx.strokeStyle='#e6e9ef'; ctx.beginPath(); ctx.moveTo(pad,y+totalRowH); ctx.lineTo(W-pad,y+totalRowH); ctx.stroke();
+  y+=totalRowH;
+  // 中文大写金额（表格下方，不再重复 ¥ 数字）
+  y+=16;
+  ctx.fillStyle='#1b1f2a'; ctx.textAlign='left'; ctx.font='20px "PingFang SC",sans-serif';
+  ctx.fillText('合计金额（大写）：'+numToCN(total), pad, y+8);
+  ctx.textAlign='left'; ctx.fillStyle='#1b1f2a';
+
+  // 备注：始终显示“备注：”；没填内容时不绘制空行，也不额外留白
+  y+=52;
+  ctx.font='18px "PingFang SC",sans-serif'; ctx.fillStyle='#374151';
+  ctx.fillText('备注：', pad, y);
+  if(remarkText){
+    ctx.font='17px "PingFang SC",sans-serif'; ctx.fillStyle='#4b5563';
+    const maxW=W-2*pad; let lines=[];
+    remarkText.split('\n').forEach(para=>{
+      let line='';
+      for(const ch of para){ if(ctx.measureText(line+ch).width>maxW){ lines.push(line); line=ch; } else line+=ch; }
+      lines.push(line);
+    });
+    lines.slice(0,4).forEach((ln,i)=>ctx.fillText(ln, pad, y+30+i*26));
+  }
+
+  // 底部：左下角收款码图片 / 银行账号（均留空则只显示制单人）；有产品图片时整体上移图片区高度，避免重叠
+  const footTop = H - pad - imgBlock - footBlock;
+  let drawX = pad;
+  if(hasQr){
+    const qr=await loadImage(qrSrc);
+    if(qr){ const qh=150, qw=Math.min(qh, qr.width/qr.height*qh); ctx.drawImage(qr,drawX,footTop,qw,qh); drawX+=qw+28; }
+  }
+  if(hasBank){
+    ctx.textAlign='left'; ctx.font='18px "PingFang SC",sans-serif'; ctx.fillStyle='#374151';
+    bankLines.forEach((ln,i)=>ctx.fillText(ln, drawX, footTop+34+i*26));
+  }
+  // 制单人（右下，有图片区时上移到图片区上方）
+  ctx.textAlign='right'; ctx.font='18px "PingFang SC",sans-serif'; ctx.fillStyle='#374151';
+  ctx.fillText('制单人：'+(maker||'______________'), W-pad, H-pad-imgBlock);
+  ctx.textAlign='left';
+
+  // 产品图片区：收款信息/制单人下方一行，固定 4:3 横框、宽约版面 1/8，从左到右排列可换行
+  if(imgs.length){
+    const imgTop=H-pad-imgBlock;
+    ctx.font='16px "PingFang SC",sans-serif'; ctx.fillStyle='#6b7280';
+    ctx.fillText('产品图片', pad, imgTop+14);
+    let ix=pad, iy=imgTop+24;
+    for(const src of imgs){
+      const im=await loadImage(src);
+      if(im){
+        // 等比缩小完整放入 4:3 框内并居中，不裁剪不变形（框内留白则露白底）
+        const k=Math.min(imgTw/im.width, imgTh/im.height);
+        const dw=im.width*k, dh=im.height*k;
+        ctx.drawImage(im, ix+(imgTw-dw)/2, iy+(imgTh-dh)/2, dw, dh);
+        ctx.strokeStyle='#d0d6e0'; ctx.lineWidth=1; ctx.strokeRect(ix+.5,iy+.5,imgTw-1,imgTh-1);
+      }
+      ix+=imgTw+imgGap;
+      if(ix+imgTw>W-pad+imgGap){ ix=pad; iy+=imgTh+imgGap; }
+    }
+    ctx.lineWidth=1;
+  }
+  return cv;
+}
+
+/* ================= 导出 ================= */
+async function getCanvas(){
+  const data=collectForm();
+  if(!data.customer && !data.items.some(i=>i.name)){ toast('请先填写客户或产品'); return null; }
+  ensureGeneratedNo(data);
+  const cv=await drawDoc(data, company);
+  return {cv,data};
+}
+function saveBlob(blob, name){
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1500);
+}
+async function exportImage(){
+  const g=await getCanvas(); if(!g)return;
+  if(saveToHistory(g.data,true)) toast('已自动保存到历史');
+  g.cv.toBlob(b=>{
+    if(!b){ toast('生成失败'); return; }
+    window._imgBlob=b;
+    $('previewImg').src=URL.createObjectURL(b);
+    $('previewMask').classList.add('show');
+  },'image/png');
+}
+async function exportPDF(needConfirm=true){
+  const g=await getCanvas(); if(!g)return;
+  if(saveToHistory(g.data,true)) toast('已自动保存到历史');
+  try{
+    const blob=canvasToPDF(g.cv);
+    const data=g.data;
+    const name=(data.customer||'单据')+'_'+(data.no||data.date||'')+'.pdf';
+    if(navigator.canShare && navigator.share){
+      const file=new File([blob],name,{type:'application/pdf'});
+      if(navigator.canShare({files:[file]})){
+        try{ await navigator.share({files:[file],title:name}); toast('已调起分享'); return; }catch(e){ if(e.name==='AbortError')return; }
+      }
+    }
+    saveBlob(blob,name); toast('PDF 已生成');
+  }catch(e){ toast('PDF 生成失败：'+e.message); }
+}
+
+/* 最小 PDF 生成器：把 canvas 的 JPEG 嵌入单页 PDF */
+function canvasToPDF(canvas){
+  const dataUrl=canvas.toDataURL('image/jpeg',0.92);
+  const b64=dataUrl.split(',')[1];
+  const bin=atob(b64); const img=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) img[i]=bin.charCodeAt(i);
+  // 固定 A4 纵向，单据按比例完整缩放居中放入（适合直接打印）
+  const pageW=595.28, pageH=841.89;
+  const margin=24;
+  const availW=pageW-margin*2, availH=pageH-margin*2;
+  const sc=Math.min(availW/canvas.width, availH/canvas.height);
+  const imgW=canvas.width*sc, imgH=canvas.height*sc;
+  const ox=(pageW-imgW)/2, oy=(pageH-imgH)/2;
+  const enc=new TextEncoder();
+  const chunks=[]; let offset=0; const offsets=[0];
+  function push(s){ const b=enc.encode(s); chunks.push(b); offset+=b.length; }
+  function pushB(b){ chunks.push(b); offset+=b.length; }
+  push('%PDF-1.4\n');
+  offsets[1]=offset; push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offsets[2]=offset; push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  offsets[3]=offset; push('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pageW.toFixed(2)+' '+pageH.toFixed(2)+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  offsets[4]=offset; push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n'); pushB(img); push('\nendstream\nendobj\n');
+  const content='q\n'+imgW.toFixed(2)+' 0 0 '+imgH.toFixed(2)+' '+ox.toFixed(2)+' '+oy.toFixed(2)+' cm\n/Im0 Do\nQ\n';
+  offsets[5]=offset; push('5 0 obj\n<< /Length '+enc.encode(content).length+' >>\nstream\n'+content+'endstream\nendobj\n');
+  const xref=offset;
+  push('xref\n0 6\n0000000000 65535 f \n');
+  for(let i=1;i<=5;i++) push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+  push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+  const total=chunks.reduce((s,b)=>s+b.length,0); const out=new Uint8Array(total); let p=0;
+  chunks.forEach(b=>{ out.set(b,p); p+=b.length; });
+  return new Blob([out],{type:'application/pdf'});
+}
+
+/* ================= 备份 ================= */
+function exportData(){
+  const obj={_app:'sales-order',version:1,exportedAt:new Date().toISOString(),company,history};
+  saveBlob(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),'开单备份_'+today()+'.json');
+  toast('备份已导出');
+}
+function importData(file){
+  const r=new FileReader();
+  r.onload=()=>{ try{
+    const o=JSON.parse(r.result);
+    if(o._app!=='sales-order') throw new Error('不是有效备份');
+    if(o.company){
+      company=o.company;
+      if(!Array.isArray(company.namePresets)) company.namePresets=DEFAULT_NAME_PRESETS.map(n=>({name:n}));
+      save('so_company',company); applyCompany();
+    }
+    if(Array.isArray(o.history)){ history=o.history; save('so_history',history); renderHistory(); }
+    toast('导入成功');
+  }catch(e){ toast('导入失败：'+e.message); } };
+  r.readAsText(file);
+}
+
+/* ================= 事件绑定 ================= */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchPage(t.dataset.page)));
+function switchPage(p){
+  // 记住离开时各页滚动位置，切回时恢复（含设置页），不再一律回到顶部
+  const cur=document.querySelector('.page.show');
+  if(cur) pageScroll[cur.id]=window.scrollY;
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('show'));
+  $('page-'+p).classList.add('show');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===p));
+  if(p==='history') renderHistory();
+  const y=pageScroll['page-'+p]||0;
+  window.scrollTo(0,y);
+}
+const pageScroll={};
+document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',()=>$(el.dataset.close).classList.remove('show')));
+
+$('addItem').addEventListener('click',addItem);
+$('addFee').addEventListener('click',addFee);
+$('btnSave').addEventListener('click',()=>{
+  if(saveToHistory(collectForm())) toast('已保存到历史'); else toast('内容为空，未保存');
+});
+$('btnNew').addEventListener('click',()=>{ if(confirm('清空当前单据？')){ fillForm({priceMode:company.priceMode||'sqm'}); toast('已清空'); } });
+$('btnImage').addEventListener('click',exportImage);
+$('btnPdf').addEventListener('click',()=>exportPDF());
+$('btnShareImage').addEventListener('click',async()=>{
+  const b=window._imgBlob; if(!b)return;
+  const f=new File([b],'单据.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){
+    try{ await navigator.share({files:[f],title:'单据'}); }catch(e){}
+  }else{ saveBlob(b,'单据.png'); }
+});
+
+function readCompressedImage(file, max, cb){
+  const r=new FileReader();
+  r.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      let w=im.width,h=im.height;
+      const s=Math.min(1,max/Math.max(w,h)); w=Math.round(w*s); h=Math.round(h*s);
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(im,0,0,w,h);
+      cb(c.toDataURL('image/jpeg',0.85));
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+$('btnLogo').addEventListener('click',()=>$('logoFile').click());
+$('logoFile').addEventListener('change',e=>{
+  const file=e.target.files[0]; if(!file)return;
+  readCompressedImage(file,240,data=>{ company.logo=data; $('logoPrev').innerHTML='<img src="'+data+'" alt="logo">'; toast('Logo 已添加，记得保存设置'); });
+});
+$('btnLogoDel').addEventListener('click',()=>{ company.logo=''; $('logoPrev').textContent='未上传'; toast('已移除'); });
+$('btnQr').addEventListener('click',()=>$('qrFile').click());
+$('qrFile').addEventListener('change',e=>{
+  const file=e.target.files[0]; if(!file)return;
+  readCompressedImage(file,400,data=>{ company.qrcode=data; $('qrPrev').innerHTML='<img src="'+data+'" alt="收款码">'; toast('收款码已添加，记得保存设置'); });
+});
+$('btnQrDel').addEventListener('click',()=>{ company.qrcode=''; $('qrPrev').textContent='未上传'; toast('已移除'); });
+// 开单页本单收款码（临时，留空则用设置默认）
+$('btnQrMake').addEventListener('click',()=>$('qrFileMake').click());
+$('qrFileMake').addEventListener('change',e=>{
+  const file=e.target.files[0]; if(!file)return;
+  readCompressedImage(file,400,data=>{ curQrMake=data; $('qrPrevMake').innerHTML='<img src="'+data+'" alt="收款码">'; saveDraft(); toast('本单收款码已添加'); });
+});
+$('btnQrMakeDel').addEventListener('click',()=>{ curQrMake=''; $('qrPrevMake').textContent='未上传'; saveDraft(); toast('已移除本单收款码'); });
+// 开单页本单 Logo（临时，留空则用设置默认）
+$('btnLogoMake').addEventListener('click',()=>$('logoFileMake').click());
+$('logoFileMake').addEventListener('change',e=>{
+  const file=e.target.files[0]; if(!file)return;
+  readCompressedImage(file,240,data=>{ curLogoMake=data; $('logoPrevMake').innerHTML='<img src="'+data+'" alt="logo">'; saveDraft(); toast('本单 Logo 已添加'); });
+});
+$('btnLogoMakeDel').addEventListener('click',()=>{ curLogoMake=''; $('logoPrevMake').textContent='未上传'; saveDraft(); toast('已移除本单 Logo'); });
+// 开单页本单产品图片（可无限张，按顺序横排在单据底部）
+function renderImages(){
+  const box=$('imgList'); if(!box) return;
+  box.innerHTML=curImages.map((src,i)=>
+    '<div style="position:relative;width:64px;height:64px;border:1px solid var(--line);border-radius:8px;overflow:hidden">'+
+      '<img src="'+src+'" style="width:100%;height:100%;object-fit:cover" alt="产品图片">'+
+      '<button type="button" data-imgdel="'+i+'" style="position:absolute;top:0;right:0;width:20px;height:20px;border:none;border-radius:0 0 0 6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:20px;padding:0">×</button>'+
+    '</div>').join('');
+  box.querySelectorAll('[data-imgdel]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      curImages.splice(Number(btn.getAttribute('data-imgdel')),1);
+      renderImages(); saveDraft();
+    });
+  });
+}
+$('btnAddImgs').addEventListener('click',()=>$('imgFiles').click());
+$('imgFiles').addEventListener('change',e=>{
+  const files=[...e.target.files]; if(!files.length)return;
+  let done=0;
+  files.forEach(file=>readCompressedImage(file,420,data=>{
+    curImages.push(data); if(++done===files.length){ renderImages(); saveDraft(); toast('已添加 '+files.length+' 张产品图片'); }
+  }));
+  e.target.value='';
+});
+// 一键填入设置页保存的默认抬头（含 Logo），之后仍可修改
+$('btnUseDefaultHead').addEventListener('click',()=>{
+  $('f_company').value=company.company||''; $('f_title').value=company.title||'';
+  $('f_phone').value=company.phone||''; $('f_addr').value=company.addr||'';
+  curLogoMake=company.logo||'';
+  $('logoPrevMake').innerHTML=curLogoMake?'<img src="'+curLogoMake+'" alt="logo">':'未上传';
+  saveDraft(); toast('已填入默认抬头');
+});
+$('btnSaveSetting').addEventListener('click',()=>{
+  company.company=$('s_company').value.trim(); company.title=$('s_title').value.trim()||'销售单';
+  company.phone=$('s_phone').value.trim(); company.addr=$('s_addr').value.trim();
+  company.priceMode=$('s_priceMode').value;
+  company.maker=$('s_maker').value.trim();
+  company.bankname=$('s_bankname').value.trim();
+  company.account=$('s_account').value.trim();
+  company.bankBranch=$('s_bankBranch').value.trim();
+  company.specs=collectSpecPresets();
+  company.namePresets=collectNamePresets();
+  save('so_company',company); applyCompany(); renderItems(); toast('设置已保存');
+});
+$('btnAddSpec').addEventListener('click',addSpecPreset);
+$('btnAddName').addEventListener('click',addNamePreset);
+// 数据管理卡片在历史页与设置页各有一份，按钮用 class 统一绑定；隐藏的文件框共用设置页那一个
+document.querySelectorAll('.js-export').forEach(b=>b.addEventListener('click',exportData));
+document.querySelectorAll('.js-import').forEach(b=>b.addEventListener('click',()=>$('importFile').click()));
+$('importFile').addEventListener('change',e=>{ const f=e.target.files[0]; if(f)importData(f); e.target.value=''; });
+
+/* ================= 初始化 ================= */
+(function init(){
+  // 产品名称预设迁移：旧数据没有 namePresets 时写入默认五个（地砖/墙砖/马赛克/水磨石砖/瓷片）
+  if(!Array.isArray(company.namePresets)){
+    company.namePresets=DEFAULT_NAME_PRESETS.map(n=>({name:n}));
+    save('so_company',company);
+  }
+  // 规格预设迁移：旧数据没有 specs 时写入默认六个，之后以设置页为准
+  if(!Array.isArray(company.specs)){
+    company.specs=Object.keys(SPEC_PRESETS).map(spec=>({spec,pieceBox:SPEC_PRESETS[spec].pieceBox,sqm:SPEC_PRESETS[spec].sqm}));
+    save('so_company',company);
+  }else if(!company.specsMerged2){
+    // 新增默认规格（800x800mm / 296x299mm）一次性合并进已有预设，不覆盖用户改过的内容
+    Object.keys(SPEC_PRESETS).forEach(spec=>{
+      if(!company.specs.some(s=>String(s.spec||'').trim()===spec))
+        company.specs.push({spec,pieceBox:SPEC_PRESETS[spec].pieceBox,sqm:SPEC_PRESETS[spec].sqm});
+    });
+    company.specsMerged2=true; save('so_company',company);
+  }
+  // 默认片/箱回填：一次性给空的 800x800mm 补上默认片数（之后用户改动以设置页为准）
+  if(!company.specsBackfilled2 && Array.isArray(company.specs)){
+    Object.keys(SPEC_PRESETS).forEach(spec=>{
+      const ex=company.specs.find(s=>String(s.spec||'').trim()===spec);
+      if(ex && !String(ex.pieceBox||'').trim() && SPEC_PRESETS[spec].pieceBox) ex.pieceBox=SPEC_PRESETS[spec].pieceBox;
+    });
+    company.specsBackfilled2=true; save('so_company',company);
+  }
+  // 确保默认规格 800x800mm / 296x299mm 存在（一次性补回；用户之后自己删除的同名规格不再自动恢复）
+  if(!company.specsReadd296 && Array.isArray(company.specs)){
+    Object.keys(SPEC_PRESETS).forEach(spec=>{
+      if((spec==='800x800mm'||spec==='296x299mm') && !company.specs.some(s=>String(s.spec||'').trim()===spec))
+        company.specs.push({spec,pieceBox:SPEC_PRESETS[spec].pieceBox,sqm:SPEC_PRESETS[spec].sqm});
+    });
+    company.specsReadd296=true; save('so_company',company);
+  }
+  // 800x800mm 默认片/箱修正为 3（一次性；仅覆盖仍为默认值 4 的数据，用户自己改过则不动）
+  if(!company.specsFix800 && Array.isArray(company.specs)){
+    const ex=company.specs.find(s=>String(s.spec||'').trim()==='800x800mm');
+    if(ex && String(ex.pieceBox||'').trim()==='4'){ ex.pieceBox='3'; save('so_company',company); }
+    company.specsFix800=true; save('so_company',company);
+  }
+  // 预设㎡/箱修正：800x800→1.92、296x299→0.974（一次性；仅覆盖旧默认值 0.64 / 0.089，用户自己改过则不动）
+  if(!company.specsFixSqm && Array.isArray(company.specs)){
+    const fix={'800x800mm':['0.64','1.92'],'296x299mm':['0.089','0.974']};
+    let ch=false;
+    Object.keys(fix).forEach(spec=>{
+      const ex=company.specs.find(s=>String(s.spec||'').trim()===spec);
+      if(ex && String(ex.sqm||'').trim()===fix[spec][0]){ ex.sqm=fix[spec][1]; ch=true; }
+    });
+    if(ch) save('so_company',company);
+    company.specsFixSqm=true; save('so_company',company);
+  }
+  applyCompany();
+  const draft=load('so_draft',null);
+  if(draft) fillForm(draft);
+  else { $('f_date').value=today(); curItems=[newItem()]; curFees=[]; curImages=[]; renderItems(); renderFees(); renderImages(); genNo(); }
+  // 客户名/日期变化：单号未被手动修改时自动生成
+  $('f_customer').addEventListener('input',()=>{
+    if(!$('f_no').value||$('f_no').value===autoNo){ genNo(); saveDraft(); }
+  });
+  $('f_date').addEventListener('change',()=>{
+    if(!$('f_no').value||$('f_no').value===autoNo){ genNo(); saveDraft(); }
+  });
+  // 自动保存草稿
+  ['f_no','f_date','f_company','f_title','f_phone','f_addr','f_customer','f_contact','f_remark','f_maker','f_bankname','f_account','f_bankBranch'].forEach(id=>$(id).addEventListener('input',()=>{
+    clearTimeout(window._dt); window._dt=setTimeout(saveDraft,400);
+  }));
+  renderHistory();
+})();
+
+/* PWA Service Worker */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+</script>
+</body>
+</html>
